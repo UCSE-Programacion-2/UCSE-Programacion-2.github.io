@@ -1,0 +1,160 @@
+---
+import { LINKS } from '../data/course-data';
+---
+
+<section id="proyecto" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">30% de la Calificación Final</span>
+      <h2 class="section-title">Proyecto Integrador Anual (MERN + Scrum + IA Ética)</h2>
+      <p class="section-desc">
+        En equipos conformados estratégicamente desde la Semana 1 construirán una aplicación E-commerce Full-Stack para
+        un <strong>comercio o emprendimiento real de Jujuy</strong> (aplicando anonimización según Ley 25.326). A diferencia
+        de los parciales, aquí <strong>sí está permitido usar IA Generativa</strong> para acelerar el desarrollo, siempre
+        acompañada de trazabilidad y comprensión total.
+      </p>
+    </div>
+
+    <div class="pi-grid">
+      <div class="card">
+        <h3>Rúbrica Unificada (5 Instancias × 20% = 100%)</h3>
+        <div class="sprint-rubric">
+          <div class="sr-row">
+            <span class="sr-pct">20%</span>
+            <div>
+              <strong>Sprint 1 · Prototipado & UI Estática (03/05)</strong>
+              <small>Figma/Wireframes, HTML5/CSS3 Responsive, WCAG 2.2 AA, <code>DEVLOG.md</code> y Sprint Review 1.</small>
+            </div>
+          </div>
+          <div class="sr-row">
+            <span class="sr-pct">20%</span>
+            <div>
+              <strong>Sprint 2 · Backend Core & API REST (17/06)</strong>
+              <small>MVC en Node/Express, MongoDB/Mongoose, Auth JWT + Bcrypt, <code>DEVLOG.md</code> y Sprint Review 2.</small>
+            </div>
+          </div>
+          <div class="sr-row">
+            <span class="sr-pct">20%</span>
+            <div>
+              <strong>Sprint 3 · Integración JS Vanilla (09/08)</strong>
+              <small>Consumo real con Fetch API, DOM dinámico, CORS, carrito, <code>DEVLOG.md</code> y Sprint Review 3.</small>
+            </div>
+          </div>
+          <div class="sr-row">
+            <span class="sr-pct">20%</span>
+            <div>
+              <strong>Sprint 4 · Modernización React & Deploy (27/09)</strong>
+              <small>SPA con React (Hooks, Router, Context), deploy en Render + Vercel, <code>DEVLOG.md</code> y Sprint Review 4.</small>
+            </div>
+          </div>
+          <div class="sr-row">
+            <span class="sr-pct">20%</span>
+            <div>
+              <strong>Demo Day (28/10) y Trazabilidad Anual</strong>
+              <small>Pitch y demo en vivo en URL pública, defensa individual, Code Reviews y declaración ética de IA.</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card rules-card">
+        <h3>Las 6 Reglas de Ingeniería del Equipo</h3>
+        <ol class="rules-list">
+          <li>
+            <strong>Ticket-Driven Development:</strong> <em>"Si no hay Issue en GitHub Projects, ese código no existe"</em>.
+          </li>
+          <li>
+            <strong>Git Flow Estricto:</strong> rama <code>main</code> bloqueada; 1 tarjeta = 1 rama con <em>Conventional Commits</em>.
+          </li>
+          <li>
+            <strong>Pull Requests con 2 Aprobaciones:</strong> todo merge exige <em>Code Review</em> de al menos 2 compañeros y <code>Closes #ID</code>.
+          </li>
+          <li>
+            <strong>Uso Ético y Declarado de IA (CG8 / RA9):</strong> cada PR completa la sección obligatoria <code>## Uso de IA</code> detallando qué sugirió la IA y qué validaste manualmente.
+          </li>
+          <li>
+            <strong>Bitácora Técnica (<code>DEVLOG.md</code> / ADR):</strong> registro individual por Sprint de bloqueos resueltos y decisiones de arquitectura.
+          </li>
+          <li>
+            <strong>Sprint Reviews en Video:</strong> al cerrar los Sprints 0 a 4, todo el equipo presenta roles (PO, SM, Dev), demo funcional, retrospectiva y plan de mejora.
+          </li>
+        </ol>
+
+        <div class="pi-cta">
+          <a href={LINKS.githubOrg} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            Ver Plantilla Oficial en GitHub UCSE-Programacion-2 ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
+    gap: 1.5rem;
+  }
+
+  .card h3 {
+    margin: 0 0 1rem;
+    color: var(--ucse-navy-950);
+    font-size: 1.2rem;
+  }
+
+  .sprint-rubric {
+    display: grid;
+    gap: 0.7rem;
+  }
+
+  .sr-row {
+    display: grid;
+    grid-template-columns: 3.6rem 1fr;
+    gap: 0.8rem;
+    align-items: center;
+    padding: 0.7rem;
+    border-radius: var(--radius-sm);
+    background: var(--bg-page);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .sr-pct {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-align: center;
+    background: var(--ucse-navy-900);
+    color: var(--ucse-gold-400);
+    padding: 0.35rem 0.25rem;
+    border-radius: 0.35rem;
+  }
+
+  .sr-row strong {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--ucse-navy-950);
+  }
+
+  .sr-row small {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+  }
+
+  .rules-list {
+    margin: 0;
+    padding-inline-start: 1.25rem;
+    display: grid;
+    gap: 0.68rem;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+  }
+
+  .rules-list strong {
+    color: var(--ucse-navy-950);
+  }
+
+  .pi-cta {
+    margin-block-start: 1.35rem;
+  }
+</style>

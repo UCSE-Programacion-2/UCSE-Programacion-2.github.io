@@ -1,0 +1,300 @@
+---
+import { LINKS } from '../data/course-data';
+---
+
+<section id="inicio" class="hero">
+  <div class="container hero-layout">
+    <div class="hero-copy">
+      <div class="hero-pill">
+        <span class="dot" aria-hidden="true"></span>
+        <span>Ingeniería en Informática · UCSE DASS · Ciclo Lectivo 2027</span>
+      </div>
+
+      <h1>
+        Bienvenido a <span>Programación II</span>:<br />
+        Construí Software Full-Stack Real
+      </h1>
+
+      <p class="hero-lead">
+        En 3.º año damos el salto desde la consola hacia la ingeniería web moderna con el stack
+        <strong>MERN (MongoDB, Express, React, Node.js)</strong>, trabajando en células ágiles bajo
+        <strong>Scrum</strong>, control de versiones profesional y despliegue continuo en la nube.
+      </p>
+
+      <div class="hero-actions">
+        <a href={LINKS.classmojiInvite} target="_blank" rel="noopener noreferrer" class="btn btn-gold">
+          Unirse a Classmoji 2027 ↗
+        </a>
+        <a href="#cronograma" class="btn btn-primary">
+          Ver Cronograma Clase por Clase
+        </a>
+        <a href={LINKS.githubOrg} target="_blank" rel="noopener noreferrer" class="btn btn-outline-light">
+          GitHub UCSE-Programacion-2 ↗
+        </a>
+      </div>
+
+      <div class="hero-metrics" aria-label="Cifras clave de la cursada">
+        <div>
+          <strong>4 Módulos</strong>
+          <span>8 Unidades · 1 Parcial y 1 Sprint c/u</span>
+        </div>
+        <div>
+          <strong>100 Pts Base</strong>
+          <span>Sistema de Ritmo en Classmoji.io</span>
+        </div>
+        <div>
+          <strong>140 Horas</strong>
+          <span>Lunes y Jueves · 5 hs semanales</span>
+        </div>
+        <div>
+          <strong>100% Cursado</strong>
+          <span>Sin Examen Libre desde 2027</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="emblem-card">
+        <img
+          src="/imgs/prog2.jpg"
+          alt="Emblema de Programación II: MongoDB, Express, React y Node.js"
+          width="520"
+          height="520"
+          fetchpriority="high"
+        />
+        <div class="emblem-caption">
+          <span>Inicio de clases: <strong>Lunes 22/03/2027</strong></span>
+          <span>Demo Day: <strong>Jueves 28/10/2027</strong></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container bento-intro">
+    <article class="bento-card">
+      <h2>Equipo de Cátedra 2027</h2>
+      <ul class="clean-list">
+        <li>
+          <strong>Ing. Fabio D. Argañaraz Azua</strong>
+          <span>Profesor Adjunto · Responsable de Cátedra</span>
+        </li>
+        <li>
+          <strong>Ing. Fernando D. Sánchez</strong>
+          <span>Jefe de Trabajos Prácticos (JTP)</span>
+        </li>
+        <li>
+          <strong>Ing. Jorge A. Zoto</strong>
+          <span>Jefe de Trabajos Prácticos (JTP)</span>
+        </li>
+      </ul>
+    </article>
+
+    <article class="bento-card">
+      <h2>Correlativas para Cursar (Anteriores)</h2>
+      <div class="corr-group">
+        <div>
+          <span class="corr-tag strong">Fuerte (Aprobada)</span>
+          <p><strong>Estructura de Datos</strong> (base clave para comprender el árbol DOM, estados y JSON).</p>
+        </div>
+        <div>
+          <span class="corr-tag weak">Débiles (Regulares)</span>
+          <p><strong>Programación I</strong> y <strong>Base de Datos I</strong> (lógica modular y modelado de entidades).</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="bento-card">
+      <h2>¿Qué habilita Programación II?</h2>
+      <div class="corr-group">
+        <div>
+          <span class="corr-tag gold">Correlativa Fuerte de</span>
+          <p><strong>Trabajo Final de Grado</strong> (5.º Año).</p>
+        </div>
+        <div>
+          <span class="corr-tag sky">Correlativa Débil de</span>
+          <p>Inteligencia Artificial, Sistemas de Información II, Ingeniería de Software II, Lenguajes Formales y Modelos y Simulación.</p>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+  .hero {
+    background:
+      radial-gradient(circle at 85% 18%, rgb(69 148 225 / 0.28), transparent 42%),
+      radial-gradient(circle at 12% 80%, rgb(229 193 88 / 0.14), transparent 38%),
+      linear-gradient(155deg, var(--ucse-navy-950) 0%, var(--ucse-navy-900) 58%, var(--ucse-royal-700) 100%);
+    color: #ffffff;
+    padding-block: clamp(2.75rem, 5vw, 4.5rem) 3.5rem;
+  }
+
+  .hero-layout {
+    display: grid;
+    grid-template-columns: 1.25fr 0.85fr;
+    gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: center;
+  }
+
+  @media (width < 920px) {
+    .hero-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .hero-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    background: rgb(255 255 255 / 0.1);
+    border: 1px solid rgb(255 255 255 / 0.2);
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    margin-block-end: 1.15rem;
+  }
+
+  .hero-pill .dot {
+    inline-size: 0.55rem;
+    block-size: 0.55rem;
+    border-radius: 50%;
+    background: var(--ucse-gold-400);
+    box-shadow: 0 0 0 4px rgb(229 193 88 / 0.25);
+  }
+
+  .hero h1 {
+    font-size: clamp(2rem, 4.2vw, 3.15rem);
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    margin: 0 0 1.1rem;
+  }
+
+  .hero h1 span {
+    color: var(--ucse-gold-400);
+  }
+
+  .hero-lead {
+    font-size: clamp(1.02rem, 1.4vw, 1.14rem);
+    color: rgb(255 255 255 / 0.88);
+    max-inline-size: 42rem;
+    margin: 0 0 1.75rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-block-end: 2.25rem;
+  }
+
+  .hero-metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
+    gap: 0.85rem;
+    padding-block-start: 1.5rem;
+    border-block-start: 1px solid rgb(255 255 255 / 0.16);
+  }
+
+  .hero-metrics strong {
+    display: block;
+    font-size: 1.2rem;
+    color: #ffffff;
+  }
+
+  .hero-metrics span {
+    font-size: 0.82rem;
+    color: rgb(255 255 255 / 0.75);
+  }
+
+  .emblem-card {
+    background: #ffffff;
+    color: var(--ucse-navy-950);
+    border-radius: var(--radius-lg);
+    padding: 1rem;
+    box-shadow: var(--shadow-lg);
+    border: 2px solid rgb(229 193 88 / 0.55);
+    max-inline-size: 26rem;
+    margin-inline: auto;
+  }
+
+  .emblem-card img {
+    border-radius: var(--radius-md);
+    inline-size: 100%;
+  }
+
+  .emblem-caption {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.82rem;
+    padding-block-start: 0.75rem;
+    color: var(--text-secondary);
+  }
+
+  .bento-intro {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    gap: 1.15rem;
+    margin-block-start: 2.75rem;
+  }
+
+  .bento-card {
+    background: rgb(255 255 255 / 0.08);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgb(255 255 255 / 0.16);
+    border-radius: var(--radius-md);
+    padding: 1.35rem;
+  }
+
+  .bento-card h2 {
+    font-size: 0.98rem;
+    color: var(--ucse-gold-400);
+    margin: 0 0 0.9rem;
+  }
+
+  .clean-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.7rem;
+  }
+
+  .clean-list strong {
+    display: block;
+    font-size: 0.95rem;
+  }
+
+  .clean-list span {
+    font-size: 0.82rem;
+    color: rgb(255 255 255 / 0.75);
+  }
+
+  .corr-group {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .corr-group p {
+    margin: 0.3rem 0 0;
+    font-size: 0.88rem;
+    color: rgb(255 255 255 / 0.85);
+  }
+
+  .corr-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 0.16rem 0.55rem;
+    border-radius: 999px;
+  }
+
+  .corr-tag.strong { background: rgb(248 113 113 / 0.24); color: #fecaca; }
+  .corr-tag.weak   { background: rgb(56 189 248 / 0.22); color: #bae6fd; }
+  .corr-tag.gold   { background: rgb(229 193 88 / 0.25); color: var(--ucse-gold-400); }
+  .corr-tag.sky    { background: rgb(255 255 255 / 0.15); color: #e2e8f0; }
+</style>

@@ -1,0 +1,169 @@
+---
+import { LINKS } from '../data/course-data';
+
+const CHECKLIST = [
+  {
+    id: 'chk-github',
+    label: 'Crear o actualizar mi cuenta de GitHub con nombre real y README de perfil.',
+  },
+  {
+    id: 'chk-classmoji',
+    label: 'Unirme al espacio 2027 en Classmoji.io con mi cuenta de GitHub vinculada.',
+  },
+  {
+    id: 'chk-tools',
+    label: 'Instalar VS Code, Git y Node.js LTS en mi computadora personal.',
+  },
+  {
+    id: 'chk-linters',
+    label: 'Clonar o revisar el repositorio Configuration-Files (ESLint + Prettier + Stylelint).',
+  },
+  {
+    id: 'chk-supermaven',
+    label: 'Configurar Supermaven (modo autocompletado inline, sin chat) y desactivar copilotos por prompt para parciales.',
+  },
+  {
+    id: 'chk-obs',
+    label: 'Instalar OBS Studio y hacer una grabación de prueba de escritorio completo en 720p.',
+  },
+];
+
+const FAQS = [
+  {
+    q: '¿Qué diferencia hay entre usar Supermaven y usar ChatGPT o Copilot Chat en un parcial?',
+    a: 'Supermaven en modo inline solo sugiere el completado de la línea actual que estás escribiendo (ahorrando tipeo de sintaxis repetitiva, ya que aprobaste programación previa). En cambio, los chats o agentes generan soluciones enteras desde un prompt, sustituyendo el razonamiento arquitectónico que evaluamos.',
+  },
+  {
+    q: '¿Por qué no puedo llevar mis TPs anteriores o un resumen paso a paso al examen?',
+    a: 'En ciclos anteriores detectamos que las guías "paso a paso" prearmadas con IA convertían el examen en una receta mecánica sin comprensión real. En la industria sí tenés a mano la documentación oficial (MDN, React, Express, Mongoose) y Google para errores puntuales, que es exactamente lo que está permitido.',
+  },
+  {
+    q: '¿Qué pasa si un TP me sale desaprobado en Classmoji?',
+    a: 'No perdés la materia: se activa el Protocolo de Re-entrega. Tenés tiempo hasta el domingo siguiente a las 23:59 para subir la corrección junto con un breve video de 3 a 5 minutos explicando qué falló y cómo lo solucionaste, quedando solo con -3 puntos en lugar de -10.',
+  },
+  {
+    q: '¿Cómo funciona el Recuperatorio Integrado del 02/08 ("1er examen xor 2do examen")?',
+    a: 'En esa fecha podés recuperar únicamente uno de los dos parciales del primer tramo (el 1.º de Maquetación Web o el 2.º de Backend, no ambos simultáneamente). Por eso es clave preparar fuerte cada módulo.',
+  },
+  {
+    q: '¿Qué ocurre si no quiero o no puedo grabar mi pantalla con OBS Studio?',
+    a: 'Respetando la Ley 25.326 de Protección de Datos Personales, podés avisar a la cátedra con al menos 48 horas de anticipación al parcial para rendir bajo modalidad presencial supervisada offline en el laboratorio de la universidad.',
+  },
+];
+---
+
+<section id="onboarding" class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Preparación para el 22 de Marzo</span>
+      <h2 class="section-title">Kit de Onboarding Día 1 & Preguntas Frecuentes</h2>
+      <p class="section-desc">
+        Marcá tu progreso de instalación (se guarda en tu navegador) para llegar a la primera clase listo para codificar
+        sin fricciones técnicas.
+      </p>
+    </div>
+
+    <div class="onb-grid">
+      <div class="card">
+        <h3>Checklist Día 1 (22/03/2027)</h3>
+        <div class="checklist-items" id="onboarding-checklist">
+          {CHECKLIST.map((item) => (
+            <label class="chk-row" for={item.id}>
+              <input type="checkbox" id={item.id} data-chk={item.id} />
+              <span>{item.label}</span>
+            </label>
+          ))}
+        </div>
+        <div class="chk-links">
+          <a href={LINKS.classmojiInvite} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            Entrar a Classmoji.io ↗
+          </a>
+          <a href={LINKS.configFilesRepo} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            Abrir Configuration-Files ↗
+          </a>
+        </div>
+      </div>
+
+      <div aria-labelledby="faq-heading">
+        <h3 id="faq-heading" class="faq-title">Preguntas Frecuentes (FAQ)</h3>
+        {FAQS.map((f) => (
+          <details class="disclosure">
+            <summary>{f.q}</summary>
+            <div class="disclosure-body">
+              <p style="margin: 0">{f.a}</p>
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const STORAGE_KEY = 'prog2-2027-onboarding';
+  const saved: Record<string, boolean> = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+  const boxes = Array.from(document.querySelectorAll<HTMLInputElement>('#onboarding-checklist input[type="checkbox"]'));
+
+  for (const box of boxes) {
+    const key = box.dataset.chk || box.id;
+    box.checked = Boolean(saved[key]);
+    box.addEventListener('change', () => {
+      saved[key] = box.checked;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+    });
+  }
+</script>
+
+<style>
+  .onb-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 27rem), 1fr));
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .card h3,
+  .faq-title {
+    margin: 0 0 1rem;
+    color: var(--ucse-navy-950);
+    font-size: 1.2rem;
+  }
+
+  .checklist-items {
+    display: grid;
+    gap: 0.65rem;
+  }
+
+  .chk-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    padding: 0.7rem 0.8rem;
+    border-radius: var(--radius-sm);
+    background: var(--bg-page);
+    border: 1px solid var(--border-subtle);
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+  }
+
+  .chk-row input {
+    margin-block-start: 0.22rem;
+    inline-size: 1.05rem;
+    block-size: 1.05rem;
+    accent-color: var(--status-ok);
+    flex-shrink: 0;
+  }
+
+  .chk-row:has(input:checked) span {
+    text-decoration: line-through;
+    color: var(--text-muted);
+  }
+
+  .chk-links {
+    margin-block-start: 1.2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+</style>

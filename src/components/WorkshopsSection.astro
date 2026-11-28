@@ -1,0 +1,130 @@
+<section id="talleres" class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Formación Profesional & Extensión</span>
+      <h2 class="section-title">Talleres Intensivos, Hackathon y Créditos Extracurriculares</h2>
+      <p class="section-desc">
+        Para acortar la brecha entre la facultad y la industria del software, dictamos dos talleres prácticos que
+        amplían tu <strong>Buffer Cap</strong> de Puntos de Ritmo hasta <strong>110 puntos</strong> ("seguro de promoción"),
+        además de reconocer tu participación en la comunidad IT.
+      </p>
+    </div>
+
+    <div class="workshops-grid">
+      <article class="workshop-card">
+        <div class="ws-top">
+          <span class="badge badge-mod-1">Taller I · 6 hs (2 jornadas)</span>
+          <span class="credit-badge">+5 pts al Buffer Cap</span>
+        </div>
+        <h3>Domina la Terminal Inteligente: CLI y Control de Versiones con IA</h3>
+        <ul>
+          <li><strong>Jornada 1:</strong> perder el miedo a la consola asistida por IA y flujo local con Git (<code>init</code>, <code>add</code>, <code>commit</code>).</li>
+          <li><strong>Jornada 2:</strong> repositorios remotos en GitHub, colaboración con <em>Pull Requests</em> y publicación de tu portafolio/CV en GitHub Pages.</li>
+        </ul>
+      </article>
+
+      <article class="workshop-card">
+        <div class="ws-top">
+          <span class="badge badge-mod-4">Taller II · 6 hs (2 jornadas)</span>
+          <span class="credit-badge">+5 pts al Buffer Cap</span>
+        </div>
+        <h3>Desarrollo Ágil con IA: Maximizando Scrum con Herramientas Inteligentes</h3>
+        <ul>
+          <li><strong>Jornada 1:</strong> marcos Scrum y Kanban aplicados directamente sobre tableros de <em>GitHub Projects</em>, estimación y dailies.</li>
+          <li><strong>Jornada 2:</strong> uso ético de IA Generativa para redactar <em>User Stories</em>, criterios de aceptación, <em>Code Reviews</em> y bitácoras técnicas.</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="extension-strip">
+      <div class="ext-item">
+        <strong>Hackathon Ágil (Codefest)</strong>
+        <p>Jornada intensiva resolviendo un desafío sorpresa en equipos aleatorios: suma <code>+5 pts directos</code> al Ritmo.</p>
+      </div>
+      <div class="ext-item">
+        <strong>Aprendizaje-Servicio en Jujuy</strong>
+        <p>Desarrollos para ONGs o instituciones locales articulados con Secretaría de Extensión: otorga <strong>Pase Libre en Sprint 1</strong>.</p>
+      </div>
+      <div class="ext-item">
+        <strong>Congresos & Comunidad IT</strong>
+        <p>Asistencia certificada a CACIC, JAIIO, Ekoparty, Jornadas UCSE o PRs Open Source: suma <code>+5 pts directos</code> (comodín).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .workshops-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+    gap: 1.5rem;
+    margin-block-end: 1.5rem;
+  }
+
+  .workshop-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .ws-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-block-end: 0.75rem;
+  }
+
+  .credit-badge {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+    background: var(--status-ok-bg);
+    color: var(--status-ok);
+    padding: 0.22rem 0.6rem;
+    border-radius: 999px;
+  }
+
+  .workshop-card h3 {
+    margin: 0 0 0.75rem;
+    color: var(--ucse-navy-950);
+    font-size: 1.15rem;
+  }
+
+  .workshop-card ul {
+    margin: 0;
+    padding-inline-start: 1.15rem;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .extension-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 1rem;
+  }
+
+  .ext-item {
+    background: var(--bg-page);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 1.15rem;
+  }
+
+  .ext-item strong {
+    display: block;
+    color: var(--ucse-navy-950);
+    margin-block-end: 0.35rem;
+  }
+
+  .ext-item p {
+    margin: 0;
+    font-size: 0.87rem;
+    color: var(--text-secondary);
+  }
+</style>

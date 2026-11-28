@@ -1,0 +1,487 @@
+---
+import { EXAM_REVIEWS } from '../data/course-data';
+---
+
+<section id="examenes" class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Evaluaciones Sumativas y Acreditación</span>
+      <h2 class="section-title">Exámenes Parciales, Regla Threshold, IA y Condición Final</h2>
+      <p class="section-desc">
+        Los <strong>4 exámenes parciales</strong> se toman los días <strong>lunes</strong> (para contar con una hora extra
+        de desarrollo tranquilo) y evalúan exactamente un módulo cada uno bajo estándares reales de entrevista técnica.
+      </p>
+    </div>
+
+    <!-- Ponderación general + Calculadora Threshold -->
+    <div class="exams-top-grid">
+      <div class="card">
+        <h3>Calendario 2027 y Ponderación de Nota Final</h3>
+        <div class="weight-bar" aria-label="Distribución de la calificación final">
+          <span style="flex: 15; background: var(--mod-1)" title="Parcial 1: 15%">P1 15%</span>
+          <span style="flex: 20; background: var(--mod-2)" title="Parcial 2: 20%">P2 20%</span>
+          <span style="flex: 15; background: var(--mod-3)" title="Parcial 3: 15%">P3 15%</span>
+          <span style="flex: 20; background: var(--mod-4)" title="Parcial 4: 20%">P4 20%</span>
+          <span style="flex: 30; background: var(--ucse-navy-950)" title="Proyecto Integrador: 30%">PI 30%</span>
+        </div>
+
+        <ul class="exam-dates-list">
+          <li><strong>1.º Parcial (Módulo 1 · HTML+CSS):</strong> Lunes <code>10/05/2027</code> (15%)</li>
+          <li><strong>2.º Parcial (Módulo 2 · Backend & API):</strong> Lunes <code>28/06/2027</code> (20%)</li>
+          <li class="recup"><strong>Recuperatorio Integrado (1.º o 2.º Parcial):</strong> Lunes <code>02/08/2027</code></li>
+          <li><strong>3.º Parcial (Módulo 3 · JS Cliente):</strong> Lunes <code>06/09/2027</code> (15%) · <small>Recup: <code>16/09</code></small></li>
+          <li><strong>Demo Day (Proyecto Integrador):</strong> Jueves <code>28/10/2027</code> (30%)</li>
+          <li><strong>4.º Parcial (Módulo 4 · React & SPA):</strong> Lunes <code>01/11/2027</code> (20%) · <small>Recup: <code>08/11</code></small></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="th-head">
+          <h3>Calculadora Condicional <em>Threshold</em></h3>
+          <span class="badge badge-exam">Llave ≥ 35/70 pts</span>
+        </div>
+        <p class="th-desc">
+          Cada parcial suma <strong>70 pts de Práctica</strong> + <strong>30 pts de Teoría (Quizizz)</strong>. La teoría
+          solo se suma si superás el <strong>50% de la práctica (35 pts)</strong> con código que ejecute sin <em>crash</em>.
+        </p>
+
+        <div class="th-sliders">
+          <label>
+            <span>Puntaje Práctico (máx. 70): <strong id="th-prac-val">42</strong> pts</span>
+            <input type="range" id="th-prac" min="0" max="70" value="42" />
+          </label>
+          <label>
+            <span>Puntaje Teórico Quizizz (máx. 30): <strong id="th-theo-val">24</strong> pts</span>
+            <input type="range" id="th-theo" min="0" max="30" value="24" />
+          </label>
+        </div>
+
+        <div class="th-result" id="th-result" aria-live="polite">
+          <div>
+            <small>Puntaje Computado</small>
+            <strong id="th-total">66 / 100</strong>
+          </div>
+          <div>
+            <span class="status-tag" id="th-badge">Teoría Desbloqueada · Aprobado Regular (≥ 60)</span>
+            <small id="th-note">Para promocionar necesitás ≥ 70 puntos totales.</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sección Oficial de Repaso para Exámenes -->
+    <div class="repaso-box">
+      <div class="repaso-head">
+        <h3>Portales Oficiales de Repaso para Exámenes</h3>
+        <p>Prácticas integradoras guiadas con formato real de evaluación teórica y práctica para cada módulo:</p>
+      </div>
+      <div class="repaso-grid">
+        {EXAM_REVIEWS.map((rev) => (
+          <a href={rev.url} target="_blank" rel="noopener noreferrer" class="repaso-card">
+            <span class={`badge ${rev.badgeClass}`}>Módulo {rev.modNum} · Peso {rev.weight}</span>
+            <strong>{rev.title}</strong>
+            <small>Fecha del examen: {rev.examDate}</small>
+            <span class="go-arrow">Practicar ahora ↗</span>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <!-- Semáforo de Herramientas e IA en Exámenes (OBS + Supermaven) -->
+    <div class="policy-grid">
+      <article class="policy-card allowed">
+        <h3>Permitido en Exámenes Parciales</h3>
+        <p class="policy-sub">Asistencia de sintaxis y consulta profesional (grabando escritorio completo con <strong>OBS Studio</strong>):</p>
+        <ul>
+          <li><strong>Documentación oficial</strong> de lenguajes y librerías (MDN, React.dev, Node.js, Express, Mongoose).</li>
+          <li><strong>Google y StackOverflow</strong> únicamente para consultas puntuales de sintaxis o mensajes de error.</li>
+          <li>
+            <strong>Autocompletado en línea (<em>inline</em>) sin chat ni prompt:</strong> se permite explícitamente
+            <strong>Supermaven</strong> (en modo completado de línea) para agilizar sintaxis repetitiva.
+          </li>
+        </ul>
+      </article>
+
+      <article class="policy-card forbidden">
+        <h3>Estrictamente Prohibido en Parciales (Nota 0)</h3>
+        <p class="policy-sub">Sustitución de diseño/lógica y recetas prearmadas (CG8 / RA9):</p>
+        <ul>
+          <li><strong>Chats y Agentes de IA Generativa:</strong> ChatGPT, Claude, Gemini, GitHub Copilot Chat, Cursor Agent, Blackbox, etc.</li>
+          <li>
+            <strong>Apuntes propios, TPs anteriores y modelos resueltos:</strong> prohibido abrir TPs previos, repositorios
+            o <strong>guías paso a paso (<em>playbooks</em>)</strong> generadas con IA o redactadas antes del examen.
+          </li>
+          <li><strong>Comunicación con terceros:</strong> WhatsApp, Discord, Telegram o cualquier mensajería.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Condiciones de Regularidad, Promoción, Examen Final Regular y Fin del Examen Libre -->
+    <div class="accreditation-grid">
+      <div class="card">
+        <h3>Promoción Directa vs. Examen Final Regular</h3>
+        <div class="acc-cols">
+          <div>
+            <span class="badge badge-mod-2">Promoción Directa</span>
+            <ul>
+              <li>Puntos de Ritmo <strong>≥ 80 pts</strong> (excluyente).</li>
+              <li>100% de Parciales aprobados con <strong>nota ≥ 7</strong> (en 1.ª instancia o recuperatorio).</li>
+              <li>Defensa final (Demo Day) aprobada con <strong>nota ≥ 7</strong>.</li>
+            </ul>
+          </div>
+          <div>
+            <span class="badge badge-mod-1">Regularidad + Examen Final Regular</span>
+            <ul>
+              <li>Puntos de Ritmo <strong>≥ 60 pts</strong>.</li>
+              <li>100% de Parciales aprobados con <strong>nota ≥ 6</strong> y Sprints 1 a 4 aprobados.</li>
+              <li>
+                <strong>Examen Final Regular:</strong> instancia teórica integradora sobre los fundamentos de la materia,
+                pudiendo incluir defensa oral de decisiones técnicas de tu Proyecto Integrador.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <aside class="no-libre-callout" aria-labelledby="no-libre-title">
+        <span class="badge badge-exam">Importante · Cohorte 2027 en adelante</span>
+        <h3 id="no-libre-title">Eliminación del Examen Final Libre</h3>
+        <p>
+          Conforme al <strong>Artículo 25.º (inciso a) del Reglamento General de Alumnos</strong>, quienes cursen a partir
+          del ciclo lectivo <strong>2027</strong> <strong>no cuentan con la instancia de Examen Final Libre</strong>. Si no se
+          alcanza la condición de Regular durante el año, la asignatura deberá recursarse.
+        </p>
+        <p class="no-libre-why">
+          <strong>¿Por qué?</strong> El aprendizaje de Programación II se construye trabajando todo el año en células
+          Scrum reales, revisando código de pares, documentando decisiones en bitácoras y resolviendo 45 desafíos continuos;
+          acreditar esas competencias de equipo en una mesa individual aislada no es pedagógicamente equivalente ni equitativo
+          para quienes sostienen el cursado anual.
+        </p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<script>
+  const pracInput = document.getElementById('th-prac') as HTMLInputElement | null;
+  const theoInput = document.getElementById('th-theo') as HTMLInputElement | null;
+
+  function updateThresholdCalc() {
+    if (!pracInput || !theoInput) return;
+    const p = Number(pracInput.value);
+    const t = Number(theoInput.value);
+
+    document.getElementById('th-prac-val')!.textContent = String(p);
+    document.getElementById('th-theo-val')!.textContent = String(t);
+
+    const unlocked = p >= 35;
+    const finalPts = unlocked ? p + t : p;
+
+    const totalEl = document.getElementById('th-total')!;
+    const badgeEl = document.getElementById('th-badge')!;
+    const noteEl = document.getElementById('th-note')!;
+
+    totalEl.textContent = `${finalPts} / 100`;
+
+    if (!unlocked) {
+      badgeEl.textContent = 'Teoría Bloqueada (< 35 pts en práctica) · Desaprobado';
+      badgeEl.className = 'status-tag danger';
+      noteEl.textContent = `Aunque tengas ${t} pts en teoría, necesitás al menos 35/70 en el código funcional.`;
+    } else if (finalPts >= 70) {
+      badgeEl.textContent = 'Teoría Desbloqueada · Nivel Promoción (≥ 70)';
+      badgeEl.className = 'status-tag ok';
+      noteEl.textContent = 'Superaste la llave práctica y alcanzaste calificación de promoción.';
+    } else if (finalPts >= 60) {
+      badgeEl.textContent = 'Teoría Desbloqueada · Aprobado Regular (60–69)';
+      badgeEl.className = 'status-tag warn';
+      noteEl.textContent = 'Parcial aprobado para regularizar (para promocionar se requiere ≥ 70).';
+    } else {
+      badgeEl.textContent = 'Teoría Desbloqueada · Puntaje Insuficiente (< 60)';
+      badgeEl.className = 'status-tag danger';
+      noteEl.textContent = 'Superaste el umbral práctico de 35 pts, pero la suma total no llega a 60.';
+    }
+  }
+
+  pracInput?.addEventListener('input', updateThresholdCalc);
+  theoInput?.addEventListener('input', updateThresholdCalc);
+  updateThresholdCalc();
+</script>
+
+<style>
+  .exams-top-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
+    gap: 1.5rem;
+    margin-block-end: 1.75rem;
+  }
+
+  .card h3 {
+    margin: 0 0 0.85rem;
+    color: var(--ucse-navy-950);
+    font-size: 1.2rem;
+  }
+
+  .weight-bar {
+    display: flex;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-block-end: 1rem;
+  }
+
+  .weight-bar span {
+    padding: 0.45rem 0.3rem;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .exam-dates-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.55rem;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+  }
+
+  .exam-dates-list li {
+    padding: 0.48rem 0.7rem;
+    background: var(--bg-page);
+    border-radius: 0.4rem;
+    border: 1px solid var(--border-subtle);
+  }
+
+  .exam-dates-list li.recup {
+    background: var(--ucse-sky-50);
+  }
+
+  .th-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .th-desc {
+    margin: 0 0 1rem;
+    font-size: 0.89rem;
+    color: var(--text-secondary);
+  }
+
+  .th-sliders {
+    display: grid;
+    gap: 0.8rem;
+  }
+
+  .th-sliders label {
+    display: grid;
+    gap: 0.25rem;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+  }
+
+  .th-sliders input[type='range'] {
+    inline-size: 100%;
+    accent-color: var(--ucse-navy-900);
+  }
+
+  .th-result {
+    margin-block-start: 1.1rem;
+    padding: 1rem;
+    background: var(--bg-page);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .th-result small {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  #th-total {
+    font-family: var(--font-mono);
+    font-size: 1.65rem;
+    color: var(--ucse-navy-950);
+  }
+
+  .status-tag {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.22rem 0.6rem;
+    border-radius: 999px;
+    margin-block-end: 0.25rem;
+  }
+
+  .status-tag.ok     { background: var(--status-ok-bg); color: var(--status-ok); }
+  .status-tag.warn   { background: var(--status-warn-bg); color: var(--status-warn); }
+  .status-tag.danger { background: var(--status-danger-bg); color: var(--status-danger); }
+
+  .repaso-box {
+    background: var(--bg-page);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    margin-block-end: 1.75rem;
+  }
+
+  .repaso-head h3 {
+    margin: 0 0 0.25rem;
+    color: var(--ucse-navy-950);
+  }
+
+  .repaso-head p {
+    margin: 0 0 1.1rem;
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+  }
+
+  .repaso-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 1rem;
+  }
+
+  .repaso-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    padding: 1.1rem;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .repaso-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--ucse-sky-500);
+    box-shadow: var(--shadow-md);
+  }
+
+  .repaso-card strong {
+    color: var(--ucse-navy-950);
+    font-size: 0.96rem;
+  }
+
+  .repaso-card small {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+  }
+
+  .go-arrow {
+    margin-block-start: auto;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--ucse-sky-600);
+  }
+
+  .policy-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+    gap: 1.25rem;
+    margin-block-end: 1.75rem;
+  }
+
+  .policy-card {
+    border-radius: var(--radius-md);
+    padding: 1.4rem;
+    border: 1px solid;
+  }
+
+  .policy-card.allowed {
+    background: #f0fdf4;
+    border-color: #86efac;
+  }
+
+  .policy-card.forbidden {
+    background: #fef2f2;
+    border-color: #fca5a5;
+  }
+
+  .policy-card h3 {
+    margin: 0 0 0.35rem;
+    font-size: 1.12rem;
+  }
+
+  .policy-card.allowed h3   { color: #14532d; }
+  .policy-card.forbidden h3 { color: #7f1d1d; }
+
+  .policy-sub {
+    margin: 0 0 0.75rem;
+    font-size: 0.87rem;
+    color: var(--text-secondary);
+  }
+
+  .policy-card ul {
+    margin: 0;
+    padding-inline-start: 1.2rem;
+    display: grid;
+    gap: 0.45rem;
+    font-size: 0.89rem;
+    color: var(--text-primary);
+  }
+
+  .accreditation-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.9fr;
+    gap: 1.5rem;
+  }
+
+  @media (width < 900px) {
+    .accreditation-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .acc-cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 1rem;
+  }
+
+  .acc-cols ul {
+    margin: 0.65rem 0 0;
+    padding-inline-start: 1.15rem;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .no-libre-callout {
+    background: linear-gradient(155deg, #fffbeb 0%, #fef3c7 100%);
+    border: 1.5px solid #f59e0b;
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+  }
+
+  .no-libre-callout h3 {
+    margin: 0.6rem 0 0.5rem;
+    color: #78350f;
+    font-size: 1.18rem;
+  }
+
+  .no-libre-callout p {
+    margin: 0 0 0.65rem;
+    font-size: 0.89rem;
+    color: #451a03;
+  }
+
+  .no-libre-why {
+    margin-block-end: 0 !important;
+    padding-block-start: 0.65rem;
+    border-block-start: 1px solid rgb(217 119 6 / 0.3);
+  }
+</style>

@@ -1,0 +1,207 @@
+---
+import { MODULES } from '../data/course-data';
+---
+
+<section id="modulos" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Estructura Curricular 2027</span>
+      <h2 class="section-title">4 Módulos Prácticos · 8 Unidades Oficiales</h2>
+      <p class="section-desc">
+        En el plan analítico institucional la asignatura consta de <strong>8 Unidades</strong>, que en clase organizamos
+        de forma transparente en <strong>4 Módulos (2 unidades por módulo)</strong>. Cada módulo culmina con su propio
+        <strong>Examen Parcial</strong> y una entrega incremental del <strong>Proyecto Integrador (Sprint)</strong>.
+      </p>
+    </div>
+
+    <div class="modules-grid">
+      {MODULES.map((mod) => (
+        <article class="module-card" style={`--card-accent: ${mod.accentVar}`}>
+          <div class="module-top">
+            <span class={`badge ${mod.badgeClass}`}>Módulo {mod.num} · {mod.period}</span>
+            <span class="weight-pill" title="Ponderación del Examen Parcial en la nota final">
+              Parcial: {mod.examWeight}
+            </span>
+          </div>
+
+          <h3>{mod.title}</h3>
+          <p class="module-sub">{mod.subtitle}</p>
+
+          <div class="units-stack">
+            {mod.units.map((u) => (
+              <div class="unit-box">
+                <div class="unit-title">
+                  <span class="mono">{u.code}</span> — {u.name}
+                </div>
+                <ul>
+                  {u.topics.map((t) => <li>{t}</li>)}
+                </ul>
+              </div>
+            ))}
+          </div>
+
+          <div class="tech-pills" aria-label={`Tecnologías del Módulo ${mod.num}`}>
+            {mod.techStack.map((tech) => <span class="tech-pill">{tech}</span>)}
+          </div>
+
+          <div class="module-footer">
+            <div class="milestone-row">
+              <div>
+                <small>Entrega Integradora</small>
+                <strong>{mod.sprintLabel} ({mod.sprintDate})</strong>
+              </div>
+              <div>
+                <small>Examen Parcial</small>
+                <strong>{mod.examDate}</strong>
+              </div>
+            </div>
+            <a href={mod.repasoUrl} target="_blank" rel="noopener noreferrer" class="repaso-link">
+              Ir a Guía Oficial de Repaso · Módulo {mod.num} ↗
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 31rem), 1fr));
+    gap: 1.5rem;
+  }
+
+  .module-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-block-start: 4px solid var(--card-accent);
+    border-radius: var(--radius-md);
+    padding: 1.6rem;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .module-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .weight-pill {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--ucse-navy-900);
+    background: var(--bg-subtle);
+    padding: 0.22rem 0.6rem;
+    border-radius: 0.35rem;
+  }
+
+  .module-card h3 {
+    font-size: 1.3rem;
+    color: var(--ucse-navy-950);
+    margin: 0;
+  }
+
+  .module-sub {
+    margin: -0.4rem 0 0;
+    color: var(--text-muted);
+    font-size: 0.93rem;
+  }
+
+  .units-stack {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .unit-box {
+    background: var(--bg-page);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 0.85rem 1rem;
+  }
+
+  .unit-title {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--ucse-navy-900);
+    margin-block-end: 0.4rem;
+  }
+
+  .unit-box ul {
+    margin: 0;
+    padding-inline-start: 1.15rem;
+    font-size: 0.87rem;
+    color: var(--text-secondary);
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .tech-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .tech-pill {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: var(--ucse-sky-50);
+    color: var(--ucse-royal-700);
+    border: 1px solid var(--border-subtle);
+    padding: 0.2rem 0.55rem;
+    border-radius: 0.35rem;
+  }
+
+  .module-footer {
+    margin-block-start: auto;
+    padding-block-start: 0.95rem;
+    border-block-start: 1px solid var(--border-subtle);
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .milestone-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  @media (width < 520px) {
+    .milestone-row {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .milestone-row small {
+    display: block;
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+  }
+
+  .milestone-row strong {
+    font-size: 0.86rem;
+    color: var(--ucse-navy-950);
+  }
+
+  .repaso-link {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--ucse-sky-600);
+    text-decoration: none;
+  }
+
+  .repaso-link:hover {
+    text-decoration: underline;
+  }
+</style>
