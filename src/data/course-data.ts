@@ -1,5 +1,6 @@
 export const LINKS = {
   githubOrg: 'https://github.com/UCSE-Programacion-2',
+  projectTemplateRepo: 'https://github.com/UCSE-Programacion-2/proyecto-integrador-2027',
   classmojiInvite: 'https://app.classmoji.io/join/-UzFuwUd_cad5Igk',
   configFilesRepo: 'https://github.com/FabioDrizZt/Configuration-Files',
   ucseSite: 'http://ucse.edu.ar/',
