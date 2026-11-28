@@ -141,7 +141,7 @@ export const MODULES: ModuleInfo[] = [
     examDate: 'Lunes 01/11/2027',
     examWeight: '20%',
     sprintLabel: 'Sprint 4: React, Deploy & Demo Day',
-    sprintDate: '27/09 → Demo Day 28/10',
+    sprintDate: '27/09 → Demo Day 25/10',
     accentVar: 'var(--mod-4)',
     badgeClass: 'badge-mod-4',
     units: [

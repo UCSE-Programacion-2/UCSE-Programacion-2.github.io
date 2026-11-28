@@ -134,7 +134,7 @@ Extraída directamente de `http://ucse.edu.ar/` y de los activos en `web/imgs/` 
      * *Cierre del Módulo:* **Sprint 3** (`09/08`–`06/09`) + **3.º Examen Parcial** (`06/09`).
   4. **Módulo 4 — Interfaces Modernas (React/SPA) e Integración Full-Stack** (`09/09` al `28/10`)
      * *Unidades oficiales:* U7 (Arquitectura SPA, Componentes, JSX, Props, `useState`, `useEffect`) + U8 (Custom Hooks, React Router, Context API / `useReducer`, Seguridad e Integración Cloud en Render + Vercel).
-     * *Cierre del Módulo:* **Sprint 4 & Demo Day** (`28/10`) + **4.º Examen Parcial** (`01/11`).
+     * *Cierre del Módulo:* **Sprint 4 & Demo Day** (`25/10`) + **4.º Examen Parcial** (`01/11`).
 
 ---
 
@@ -180,7 +180,7 @@ Extraída directamente de `http://ucse.edu.ar/` y de los activos en `web/imgs/` 
 * **Propósito:** Dar claridad absoluta sobre cómo se aprueba la materia, dónde está el límite en el uso de IA y por qué desde 2027 no existe mesa de examen libre.
 * **Componentes clave:**
   1. **Ponderación General de la Materia, Calendario de Lunes y Material Oficial de Repaso:**
-     * Barra visual: Parcial 1 (`15%` — `10/05`), Parcial 2 (`20%` — `28/06`), Parcial 3 (`15%` — `06/09`), Parcial 4 (`20%` — `01/11`) y Proyecto Integrador (`30%` — Demo Day `28/10`, evaluado internamente en **5 etapas/dimensiones de 20% cada una**), más fechas de recuperatorios (`02/08`, `16/09`, `08/11`).
+     * Barra visual: Parcial 1 (`15%` — `10/05`), Parcial 2 (`20%` — `28/06`), Parcial 3 (`15%` — `06/09`), Parcial 4 (`20%` — `01/11`) y Proyecto Integrador (`30%` — Demo Day `25/10`, evaluado internamente en **5 etapas/dimensiones de 20% cada una**), más fechas de recuperatorios (`02/08`, `13/09`, `08/11`).
      * **Subsección de Repaso para Exámenes (4 portales oficiales):**
        1. Repaso Módulo 1 (HTML + CSS): `https://sites.google.com/fi.unju.edu.ar/repaso-examen-html-css`
        2. Repaso Módulo 2 (Backend & API): `https://sites.google.com/fi.unju.edu.ar/repaso-examen-backend`
@@ -207,7 +207,7 @@ Extraída directamente de `http://ucse.edu.ar/` y de los activos en `web/imgs/` 
 * **Contenido:**
   * Comercio o emprendimiento real de **Jujuy** (con anonimización obligatoria según **Ley 25.326**).
   * Las 6 reglas de juego: *Ticket-Driven Development* ("sin Issue no existe el código"), `main` protegida + Git Flow, PRs con 2 *Code Reviews*, Uso Ético de IA declarado en PR, **Bitácora Técnica (`DEVLOG.md` + ADRs)** y **Sprint Review en video** al cierre de cada Sprint (0 a 4).
-  * Línea de tiempo de los **5 Sprints** (`19/04`, `03/05`, `17/06`, `09/08`, `27/09` → **Demo Day `28/10`**) y enlace a la plantilla oficial `proyecto-integrador-2027`.
+  * Línea de tiempo de los **5 Sprints** (`19/04`, `03/05`, `17/06`, `09/08`, `27/09` → **Demo Day `25/10`**) y enlace a la plantilla oficial `proyecto-integrador-2027`.
 
 ---
 

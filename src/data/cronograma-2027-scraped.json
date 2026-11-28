@@ -721,6 +721,14 @@
   },
   {
     "fecha": "13/09",
+    "tema": "Recuperatorio de JavaScript",
+    "urlClase": null,
+    "subtemas": [],
+    "hitoPI": null,
+    "urlHitoPI": null
+  },
+  {
+    "fecha": "16/09",
     "tema": "Pensando en React: Descomponiendo Interfaces",
     "urlClase": "https://sites.google.com/fi.unju.edu.ar/pensando--como-react",
     "subtemas": [
@@ -736,14 +744,6 @@
       "Fragment",
       "¿Qué aprendimos hoy?"
     ],
-    "hitoPI": null,
-    "urlHitoPI": null
-  },
-  {
-    "fecha": "16/09",
-    "tema": "Recuperatorio de JavaScript",
-    "urlClase": null,
-    "subtemas": [],
     "hitoPI": null,
     "urlHitoPI": null
   },
@@ -899,17 +899,6 @@
   },
   {
     "fecha": "21/10",
-    "tema": "Prácticas integradoras para el examen de React",
-    "urlClase": "https://sites.google.com/fi.unju.edu.ar/repaso-examen-react",
-    "subtemas": [
-      "Repaso para el examen de React",
-      "Otras practicas integradoras el examen de React"
-    ],
-    "hitoPI": null,
-    "urlHitoPI": null
-  },
-  {
-    "fecha": "25/10",
     "tema": "Despliegue de Proyectos: De Local al Servidor",
     "urlClase": "https://sites.google.com/fi.unju.edu.ar/despliegue-de-proyecto-backend",
     "subtemas": [
@@ -925,10 +914,21 @@
     "urlHitoPI": null
   },
   {
-    "fecha": "28/10",
+    "fecha": "25/10",
     "tema": "Demo Day: Presentación de Proyectos Integradores Anuales",
     "urlClase": null,
     "subtemas": [],
+    "hitoPI": null,
+    "urlHitoPI": null
+  },
+  {
+    "fecha": "28/10",
+    "tema": "Prácticas integradoras para el examen de React",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/repaso-examen-react",
+    "subtemas": [
+      "Repaso para el examen de React",
+      "Otras practicas integradoras el examen de React"
+    ],
     "hitoPI": null,
     "urlHitoPI": null
   },
