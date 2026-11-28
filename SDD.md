@@ -157,12 +157,12 @@ Extraída directamente de `http://ucse.edu.ar/` y de los activos en `web/imgs/` 
   1. **Cómo funciona tu Capital de Ritmo:**
      * Todos arrancan con una base de **100 Puntos de Ritmo** (*Efecto de Dotación*), y quienes aprueban los dos Talleres internos suman **`+5 pts` directos y `+5` de techo (*Buffer Cap*) por cada taller**, arrancando habitualmente con **110 / 110 Puntos de Ritmo**.
      * **45 micro-desafíos anuales** evaluados bajo *Specifications Grading* (Cumple / No Cumple).
-     * Tabla visual de impacto por ventana de entrega:
-       * **Anticipada (hasta Viernes 23:59):** `+2 pts` *(Nudging positivo)*
-       * **En tiempo (Sábado / Domingo 23:59):** `0 pts` *(Mantiene ritmo)*
-       * **Tardía (Lunes / Martes):** `-5 pts`
-       * **No entrega (Miércoles en adelante):** `-10 pts`
-       * **Re-entrega aprobada (hasta el domingo siguiente + video de 3–5 min):** `-3 pts` *(reemplaza penalización previa; sin video equivale a No Entrega `-10 pts`)*
+     * Tabla visual de impacto por ventana de entrega (**Regla simétrica 3 + 1 + 2**, siempre hasta las `23:59`):
+       * **Anticipada — Primeros 3 días (Lun–Mié para TP de Lunes / Jue–Sáb para TP de Jueves):** `+2 pts` *(Nudging positivo)*
+       * **En tiempo — Día 4 (Jueves para TP de Lunes, permitiendo consulta en clase / Domingo para TP de Jueves):** `0 pts` *(Mantiene ritmo)*
+       * **Tardía — Días 5 y 6 (Vie–Sáb para TP de Lunes / Lun–Mar para TP de Jueves):** `-5 pts`
+       * **No entrega — Día 7+ (Domingo+ para TP de Lunes / Miércoles+ para TP de Jueves):** `-10 pts`
+       * **Re-entrega aprobada (+7 días desde el cierre en tiempo: Jueves sig. o Domingo sig. + video de 3–5 min):** `-3 pts` *(reemplaza penalización previa; sin video equivale a No Entrega `-10 pts`)*
        * **Falta de Token Personal de Autoría:** `-2 pts` adicionales.
   2. **Widget Interactivo — Simulador de Puntos de Ritmo:**
      * Sliders sencillos (*TPs anticipados*, *TPs tardíos*, *Re-entregas con video*, *No entregados*, *Talleres aprobados para Buffer Cap*) que calculan en vivo el puntaje final (con tope en `100` o `110` si activó *Buffer Cap*) e indican el estado: **Habilitado a Promoción (≥ 80)**, **Regular (60–79)** o **Libre / Recursante (< 60)**.
