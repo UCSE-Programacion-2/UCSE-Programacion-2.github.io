@@ -18,16 +18,24 @@ import { LINKS } from '../data/course-data';
       <div class="card">
         <h3>¿Cómo funciona tu Capital de Ritmo?</h3>
         <p class="muted-intro">
-          Arrancás el Día 1 con <strong>100 Puntos de Ritmo</strong> en tu cuenta. Cada entrega semanal se evalúa bajo
-          <em>Specifications Grading</em> (funciona y cumple la consigna = aprobado):
+          Tu capital base es de <strong>100 Puntos de Ritmo</strong>, y cada Taller interno aprobado suma
+          <strong>+5 pts directos y +5 al techo (Buffer Cap)</strong>, por lo que la mayoría arranca con
+          <strong>110 puntos</strong>. Cada entrega semanal se evalúa bajo <em>Specifications Grading</em> (cumple = aprobado):
         </p>
 
         <ul class="impact-list">
           <li>
+            <span class="pts plus">+5 pts</span>
+            <div>
+              <strong>Taller Interno Aprobado (Taller I / Taller II)</strong>
+              <small>Suma +5 pts directos a tu saldo y amplía +5 tu tope máximo (arrancás en 110/110 con ambos).</small>
+            </div>
+          </li>
+          <li>
             <span class="pts plus">+2 pts</span>
             <div>
               <strong>Entrega Anticipada (hasta Viernes 23:59)</strong>
-              <small>Premia tu planificación y libera tu fin de semana (hasta el tope de 100 o 110 con talleres).</small>
+              <small>Recupera puntos perdidos y premia tu organización (hasta tu tope vigente de 100, 105 o 110).</small>
             </div>
           </li>
           <li>
@@ -74,8 +82,8 @@ import { LINKS } from '../data/course-data';
 
         <div class="sim-controls">
           <label>
-            <span>Talleres internos aprobados (Buffer Cap +5 c/u): <strong id="val-workshops">0</strong></span>
-            <input type="range" id="sim-workshops" min="0" max="2" value="0" />
+            <span>Talleres internos aprobados (+5 pts y +5 tope c/u): <strong id="val-workshops">2</strong></span>
+            <input type="range" id="sim-workshops" min="0" max="2" value="2" />
           </label>
           <label>
             <span>Entregas anticipadas (+2 pts): <strong id="val-early">5</strong></span>
@@ -173,9 +181,9 @@ import { LINKS } from '../data/course-data';
     document.getElementById('val-missed')!.textContent = String(missed);
 
     const cap = 100 + w * 5;
-    const gained = Math.min(cap, 100 + early * 2);
+    const startPoints = 100 + w * 5;
     const penalties = resub * 3 + late * 5 + missed * 10;
-    const finalScore = Math.max(0, gained - penalties);
+    const finalScore = Math.max(0, Math.min(cap, startPoints - penalties + early * 2));
 
     const scoreEl = document.getElementById('sim-score')!;
     const capEl = document.getElementById('sim-cap-label')!;
@@ -183,7 +191,7 @@ import { LINKS } from '../data/course-data';
     const adviceEl = document.getElementById('sim-advice')!;
 
     scoreEl.textContent = String(finalScore);
-    capEl.textContent = `Tope activo (Buffer Cap): ${cap} pts`;
+    capEl.textContent = `Arranque / Tope: ${cap} pts`;
 
     if (finalScore >= 80) {
       statusEl.textContent = 'Habilitado a Promoción (≥ 80 pts)';

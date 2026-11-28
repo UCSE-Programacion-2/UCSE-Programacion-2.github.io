@@ -155,7 +155,7 @@ Extraída directamente de `http://ucse.edu.ar/` y de los activos en `web/imgs/` 
 * **Propósito:** Explicar la evaluación continua gamificada y el flujo técnico semanal en **Classmoji.io + GitHub Classroom**.
 * **Subsecciones y Widgets:**
   1. **Cómo funciona tu Capital de Ritmo:**
-     * Todos arrancan el año con **100 Puntos de Ritmo** (*Efecto de Dotación*).
+     * Todos arrancan con una base de **100 Puntos de Ritmo** (*Efecto de Dotación*), y quienes aprueban los dos Talleres internos suman **`+5 pts` directos y `+5` de techo (*Buffer Cap*) por cada taller**, arrancando habitualmente con **110 / 110 Puntos de Ritmo**.
      * **45 micro-desafíos anuales** evaluados bajo *Specifications Grading* (Cumple / No Cumple).
      * Tabla visual de impacto por ventana de entrega:
        * **Anticipada (hasta Viernes 23:59):** `+2 pts` *(Nudging positivo)*
@@ -214,8 +214,8 @@ Extraída directamente de `http://ucse.edu.ar/` y de los activos en `web/imgs/` 
 ### Sección 7: Talleres de Especialización, Extensión y Créditos (`#talleres`)
 * **Propósito:** Motivar la participación en actividades que profesionalizan el perfil y otorgan beneficios reales en Puntos de Ritmo.
 * **Contenido:**
-  * **Taller I:** *Domina la Terminal Inteligente: CLI y Control de Versiones potenciados con IA* (6 hs — 2 jornadas: CLI + Git asistido por IA + GitHub & CV en GitHub Pages) → **`+5 pts` al Buffer Cap**.
-  * **Taller II:** *Desarrollo Ágil con IA: Maximizando el Potencial de Scrum con Herramientas Inteligentes* (6 hs — 2 jornadas: Scrum/Kanban en GitHub Projects + User Stories, Code Reviews y documentación ética con IA) → **`+5 pts` al Buffer Cap** (permitiendo llegar a **110 Puntos de Ritmo** como "seguro de regularidad/promoción").
+  * **Taller I:** *Domina la Terminal Inteligente: CLI y Control de Versiones potenciados con IA* (6 hs — 2 jornadas: CLI + Git asistido por IA + GitHub & CV en GitHub Pages) → **`+5 pts` directos al total y `+5` al Buffer Cap**.
+  * **Taller II:** *Desarrollo Ágil con IA: Maximizando el Potencial de Scrum con Herramientas Inteligentes* (6 hs — 2 jornadas: Scrum/Kanban en GitHub Projects + User Stories, Code Reviews y documentación ética con IA) → **`+5 pts` directos al total y `+5` al Buffer Cap** (permitiendo arrancar y sostener hasta **110 Puntos de Ritmo** como "seguro de regularidad/promoción").
   * **Ecosistema de Extensión y Comodines:** Hackathon de Desarrollo Ágil (*Codefest*), Proyectos de Impacto Social / Aprendizaje-Servicio (*Pase Libre en Sprint 1*), Visitas a *Software Factories* y participación en Congresos IT (CACIC, JAIIO, Ekoparty, Jornadas UCSE → **`+5 pts` directos al Ritmo**).
 
 ---
