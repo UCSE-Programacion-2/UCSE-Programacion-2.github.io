@@ -1,0 +1,959 @@
+[
+  {
+    "fecha": "22/03",
+    "tema": "Introducción al Frontend y Herramientas Esenciales",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/introduccion-a-frontend",
+    "subtemas": [
+      "¡ Les damos la bienvenida a Programación II !",
+      "Asistencia y Sistema de Evaluación Continua (Puntos de Ritmo)",
+      "Sistema de Créditos Extracurriculares y Talleres de Formación",
+      "Condiciones de la Materia (Regularización y Promoción)",
+      "Protocolo de Exámenes (Grabación con OBS)",
+      "Proyecto Integrador Anual",
+      "Diagnóstico y Conformación de Grupos",
+      "¿Cuál es nuestro objetivo para el primer examen?",
+      "¿Qué vamos a lograr en esta clase?",
+      "Arquitectura Cliente-servidor",
+      "¿Cuál es nuestro objetivo?"
+    ],
+    "hitoPI": "Proyecto Integrador: Desarrollo Full Stack (MERN)",
+    "urlHitoPI": "https://docs.google.com/document/d/e/2PACX-1vRyExz1x5brrfagB2naHUaj307J_Oy3iN8qVAqKrOAkRqaofG9C4_l-NDvq8HwIH5kniG4yIhGot_tN/pub"
+  },
+  {
+    "fecha": "25/03",
+    "tema": "Jueves Santo",
+    "urlClase": null,
+    "subtemas": [],
+    "hitoPI": null,
+    "urlHitoPI": null
+  },
+  {
+    "fecha": "29/03",
+    "tema": "Introducción al lenguaje de maquetación: HTML",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/introduccion-al-lenguaje-html",
+    "subtemas": [
+      "Introducción a HTML: El Lenguaje de Maquetación Web",
+      "Introducción a HTML",
+      "Etiquetas y atributos",
+      "Ejercitación:",
+      "Dame una pista",
+      "Etiquetas de Texto",
+      "Introducción a la semántica",
+      "HTML Semántico",
+      "Documentación externa",
+      "[Ejercitación] Maquetado simple",
+      "Objetivo",
+      "Desafío:"
+    ],
+    "hitoPI": null,
+    "urlHitoPI": null
+  },
+  {
+    "fecha": "01/04",
+    "tema": "Etiquetas HTML: Construyendo la Estructura del Documento",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/etiquetas-en-html",
+    "subtemas": [
+      "Listas",
+      "Buenas prácticas: la importancia de indentar el código",
+      "Ejercitación:",
+      "Dame una pista",
+      "Rutas, hipervínculos , imágenes e iframes",
+      "Ejercitación de Rutas:",
+      "Ejercitación de Imágenes:",
+      "Ejercitación de listas linkeadas:",
+      "Accesibilidad",
+      "¿ Cómo hacer sitios accesibles?",
+      "Buenas prácticas"
+    ],
+    "hitoPI": null,
+    "urlHitoPI": null
+  },
+  {
+    "fecha": "05/04",
+    "tema": "CSS desde Cero: Introducción al Lenguaje de Estilos",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/introduccion-al-lenguaje-css",
+    "subtemas": [
+      "Introducción al Lenguaje de Estilos",
+      "Los tres pilares de CSS",
+      "Fuentes",
+      "Introducción a las Variables CSS (Custom Properties)",
+      "¿Por qué usarlas?",
+      "Ejemplo de uso de Variables CSS",
+      "Mas Información acerca de las CSS custom properties",
+      "Ejercitación de Tipografías y Variables CSS",
+      "Colores",
+      "Generadores y paletas interactivas",
+      "🎨 Ejercicio: Diseñando con Paletas Reales"
+    ],
+    "hitoPI": null,
+    "urlHitoPI": null
+  },
+  {
+    "fecha": "08/04",
+    "tema": "Propiedades CSS: Estilizando Elementos Web",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/propiedades-css",
+    "subtemas": [
+      "Fondos",
+      "Ejercitación de Fondos:",
+      "Dame una pista",
+      "La propiedad Object Fit",
+      "¿Por qué la necesitamos?",
+      "Introducción al Anidamiento (Nesting) en CSS",
+      "Frameworks Minimalistas",
+      "Tablas HTML",
+      "Etiquetas HTML de las tablas",
+      "Tabla HTML funcional",
+      "¡A practicar haciendo tablas!"
+    ],
+    "hitoPI": null,
+    "urlHitoPI": null
+  },
+  {
+    "fecha": "12/04",
+    "tema": "Modelo de Caja en CSS: Box Model Explicado",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/box-model",
+    "subtemas": [
+      "Introducción al modelo de caja",
+      "Modelo de Cajas - Box Model",
+      "Margin vs Padding",
+      "Posiciones",
+      "Ejercitación del gatito:",
+      "Dame una pista",
+      "Ejercicio: \"La Tarjeta de Perfil Rota\"",
+      "Ejercitación Position Fixed:",
+      "Posiciones Z-index",
+      "Ejercitación Z-Index:",
+      "Actividad - Super Heroes"
+    ],
+    "hitoPI": null,
+    "urlHitoPI": null
+  },
+  {
+    "fecha": "15/04",
+    "tema": "Diseño con Flexbox: Cajas Flexibles y Alineación",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/flexbox",
+    "subtemas": [
+      "Introducción a Flexbox",
+      "Estructura básica",
+      "Ejercicio: \"La Galería que Respira\"",
+      "Dame una pista:",
+      "Ejercicio: La Grilla de E-commerce",
+      "Ejes",
+      "Ejercicio: \"La Navbar Perfecta\"",
+      "Ejercicio: \"La Tarjeta Perfectamente Alineada\"",
+      "Previsualizar resultado esperado",
+      "Resumen de propiedades:",
+      "Flexy Boxes un Playground para probar Flex"
+    ],
+    "hitoPI": null,
+    "urlHitoPI": null
+  },
+  {
+    "fecha": "19/04",
+    "tema": "Fundación de San Salvador de Jujuy",
+    "urlClase": null,
+    "subtemas": [],
+    "hitoPI": "Sprint 0: Configuración y Relevamiento",
+    "urlHitoPI": "https://docs.google.com/document/d/e/2PACX-1vSt1r5r39DW96OqcwUEbHRVxpIaD50WN62tIsxwUqnzJE0XHd47cvJ0-8ZB4jNSrBYHKQwsWwojsadM/pub"
+  },
+  {
+    "fecha": "22/04",
+    "tema": "Introducción a Formularios HTML: Capturando Información del Usuario",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/forms",
+    "subtemas": [
+      "Formularios",
+      "Ejercicio 1",
+      "Ejercicio 2",
+      "Dame una pista",
+      "Ejercicio 3",
+      "Ejercicio 4",
+      "Radio Button y Checkboxes",
+      "Radio Button y Check Boxes",
+      "Ejercicio 5: ¿Tienes mascota?",
+      "Ejercicio 6: Hobbies (Selección Múltiple)",
+      "Formularios Avanzados"
+    ],
+    "hitoPI": null,
+    "urlHitoPI": null
+  },
+  {
+    "fecha": "26/04",
+    "tema": "Responsive Design: Creando Diseños Adaptativos",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/responsive",
+    "subtemas": [
+      "Viewports",
+      "¿Qué es el viewport? En palabras sencillas, es la parte visible de cualquier navegador web, en la cual se puede ver el contenido de la página, sin tener que hacer scroll.",
+      "Explorador de Viewport",
+      "Video: Viewports",
+      "Etiqueta Viewports y como verlo en DevTools",
+      "Simluador de Viewport",
+      "Medidas relativas",
+      "Ejemplo: Simulador de Porcentajes CSS",
+      "Ejemplo: Medidas relativas: em VS rem",
+      "Ejemplo: Medidas relativas: % VS vw",
+      "Media queries"
+    ],
+    "hitoPI": null,
+    "urlHitoPI": null
+  },
+  {
+    "fecha": "29/04",
+    "tema": "Diseño de Páginas con CSS Grid Layout",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/grid",
+    "subtemas": [
+      "Introducción a Grid Layout",
+      "¿Qué es CSS Grid?",
+      "Características de CSS Grid",
+      "¿Cómo funciona CSS Grid?",
+      "Terminología de la cuadrícula",
+      "¿Cómo funciona?",
+      "Elemento de cuadrícula",
+      "Armar la rejilla con columnas, filas y espacios",
+      "Palabras clave de tamaño intrínseco",
+      "La unidad fr",
+      "La función minmax()"
+    ],
+    "hitoPI": null,
+    "urlHitoPI": null
+  },
+  {
+    "fecha": "03/05",
+    "tema": "Pseudoselectores, Transiciones y Animaciones",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/css-avanzado",
+    "subtemas": [
+      "Pseudo Selectores",
+      "Transiciones",
+      "Ejerci tacion de Transicione s:",
+      "Dame una pista",
+      "Animaciones CSS",
+      "Transformaciones y Keyframes",
+      "Tramsformaciones",
+      "Keyframes",
+      "Ejercitación de animación"
+    ],
+    "hitoPI": "Sprint 1: Prototipado & UI (Frontend Estático)",
+    "urlHitoPI": "https://docs.google.com/document/d/e/2PACX-1vQ3loQ-jlnb9yEUFaYt3wJW7L76A6kWD1mIUf9OprqfFyptKkDInGHVASPwCgU47D5kCKET3Qu4OLt8/pub"
+  },
+  {
+    "fecha": "06/05",
+    "tema": "Frameworks y Librerías: Tailwind CSS en Proyectos",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/frameworks-css",
+    "subtemas": [
+      "¿Cuales son las diferencias?",
+      "Librerías",
+      "Frameworks",
+      "¿Que es tailwind?",
+      "Características de tailwind",
+      "Ventajas y desventajas",
+      "Fundamentos de Tailwind CSS",
+      "La filosofía de diseño de Tailwind CSS",
+      "Orientación a mobile first",
+      "Instalación de Tailwind",
+      "Propiedades básicas de tailwind"
+    ],
+    "hitoPI": null,
+    "urlHitoPI": null
+  },
+  {
+    "fecha": "10/05",
+    "tema": "Evaluación de Prototipado Estático - Diseño de Interior (HTML+CSS)",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/repaso-examen-html-css",
+    "subtemas": [
+      "Repaso de Examen de HTML y CSS:",
+      "Parte Teórica: Examen multiple choice",
+      "Parte Práctica : Implementación de un Diseño Web Responsivo",
+      "I nstrucciones:",
+      "Evaluación del repaso:"
+    ],
+    "hitoPI": null,
+    "urlHitoPI": null
+  },
+  {
+    "fecha": "13/05",
+    "tema": "Introducción al Lenguaje de Programación JavaScript",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/introduccion-al-lenguaje-js",
+    "subtemas": [
+      "ECMAScript",
+      "Introducción a Node.js",
+      "Instalando Node.js",
+      "Mensajes por consola",
+      "console.log()",
+      "console. warn ()",
+      "console. error ()",
+      "console. table ()",
+      "Las Variables",
+      "Declaración de variables: Var, Let y Const",
+      "Declaración de variables: let"
+    ],
+    "hitoPI": null,
+    "urlHitoPI": null
+  },
+  {
+    "fecha": "17/05",
+    "tema": "Funciones, Arrays, Objetos y Metodos Asociados",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/funciones-arrays-y-objetos",
+    "subtemas": [
+      "Funciones, Arrays , Objetos y Metodos Asociados",
+      "El objeto literal",
+      "Estructura, propiedades y métodos",
+      "👨‍🏫 Notas de Ingeniería (Tips Profesionales)",
+      "Repaso de Funciones declaradas",
+      "Funciones expresadas",
+      "👨‍🏫 Diferencias Clave para el Examen",
+      "Arrow Functions - Funciones flecha",
+      "Estructura básica",
+      "👨‍🏫 Notas de Cátedra (Tips de Ingeniería)",
+      "Funciones con retorno : Callbacks",
+      "1. Caso Real: Procesamiento de Datos (Sintaxis Normal)"
+    ],
+    "hitoPI": null,
+    "urlHitoPI": null
+  },
+  {
+    "fecha": "20/05",
+    "tema": "Evolución de EcmaScript",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/evolucion-de-ecmascript",
+    "subtemas": [
+      "ECMAScript",
+      "Declaración de Variables con let y const",
+      "Arrow Functions",
+      "Plantillas de Cadena",
+      "Los operadores ternarios",
+      "Módulos",
+      "¿Por qué seguimos viendo require ?",
+      "Notas de Ingeniería (Diferencias Cruciales)",
+      "Spread Operator",
+      "Rest Parameters",
+      "Operadores de comprobación de existencia"
+    ],
+    "hitoPI": null,
+    "urlHitoPI": null
+  },
+  {
+    "fecha": "24/05",
+    "tema": "Introducción al Backend: Conceptos y Rol en el Desarrollo Web",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/introduccion-al-backend",
+    "subtemas": [
+      "¿Qué es back end? ¿Porqué back end?",
+      "La importancia de la web",
+      "Aplicaciones backend",
+      "Responsabilidades de un desarrollador backend",
+      "Aplicaciones Indoor",
+      "VPN",
+      "Aplicaciones Outdoor",
+      "El protocolo TCP-IP",
+      "Resumen",
+      "Usos de un servidor web",
+      "Node JS"
+    ],
+    "hitoPI": null,
+    "urlHitoPI": null
+  },
+  {
+    "fecha": "27/05",
+    "tema": "Creación de Servidores Web con Express: Primeros Pasos",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/creacion-de-servidores-express",
+    "subtemas": [
+      "El framework Express",
+      "Ventajas de Express sobre el módulo HTTP",
+      "Instalación de Express JS",
+      "Creación de un servidor web con Express JS",
+      "Manejo de rutas con Express JS",
+      "👨‍🏫 Notas de Ingeniería (¿Por qué Express?)",
+      "🛠️ Configuración en tu entorno",
+      "Errores en rutas",
+      "👨‍🏫 Notas de Ingeniería (Análisis de Flujo)",
+      "Parámetros de Ruta (req.params)",
+      "Consultas o Query Strings (req.query)"
+    ],
+    "hitoPI": null,
+    "urlHitoPI": null
+  },
+  {
+    "fecha": "31/05",
+    "tema": "Fundamentos de Backend: Servidores, FileSystem y Entornos en Node.js",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/servidores-web-fundamentos",
+    "subtemas": [
+      "Introducción a FileSystem API",
+      "Qué es FileSystem API",
+      "Crear un archivo",
+      "👨‍🏫 Notas de Ingeniería (Tips de Persistencia)",
+      "🛠️ Aplicación en Express (Caso Real)",
+      "Validar que el archivo exista previamente:",
+      "Validación de Existencia con fs.access",
+      "👨‍🏫 Notas de Ingeniería",
+      "Leer un archivo",
+      "Archivos JSON",
+      "🛠️ Aplicación de readFile en un Servidor Express (Caso Real)"
+    ],
+    "hitoPI": null,
+    "urlHitoPI": null
+  },
+  {
+    "fecha": "03/06",
+    "tema": "Introducción a MongoDB: Bases de Datos NoSQL y Conceptos Clave",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/intro-a-mongodb",
+    "subtemas": [
+      "Fundamento de bases de datos",
+      "Tipos de bb.dd.",
+      "Para conocer la evolución de las bb.dd.",
+      "Bases de datos NoSQL",
+      "MongoDB",
+      "MongoDB vs BD Relacionales",
+      "Instalación",
+      "Espacio de trabajo ⚒️",
+      "MongoDB Compass",
+      "El formato BSON",
+      "Instalación local de MongoDB versus Clúster"
+    ],
+    "hitoPI": null,
+    "urlHitoPI": null
+  },
+  {
+    "fecha": "07/06",
+    "tema": "Integración de MongoDB con Node.js: Conexión y Configuración",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/integracion-mondodb-y-node",
+    "subtemas": [
+      "Grabación de la clase",
+      "Fundamentos de un Driver",
+      "Instalación de MongoDB Driver",
+      "Conexión de Node.js con MongoDB",
+      "La Solución a nivel de Código",
+      "¿Cómo funciona?",
+      "Carga mediante Flag de Terminal ( --env-file )",
+      "Acceso al motor/clúster MongoDB",
+      "Express JS y MongoDB",
+      "Acceso a una bb.dd. y a una Colección",
+      "Manejo de códigos de estado y errores"
+    ],
+    "hitoPI": null,
+    "urlHitoPI": null
+  },
+  {
+    "fecha": "10/06",
+    "tema": "CRUD en Backend: Express y MongoDB en Acción",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/crud-express-y-mongodb",
+    "subtemas": [
+      "Grabación de la Clase",
+      "El concepto de CRUD",
+      "Cómo desarrollar un CRUD con MongoDB y Express",
+      "Lectura de datos",
+      "Crear un recurso ( nuevo documento )",
+      "Modificar un recurso",
+      "Eliminar un recurso",
+      "Testear nuestra API Restful"
+    ],
+    "hitoPI": null,
+    "urlHitoPI": null
+  },
+  {
+    "fecha": "14/06",
+    "tema": "Operaciones CRUD con Mongoose y Express: Simplificando el Desarrollo",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/crud-con-mongoose",
+    "subtemas": [
+      "Grabación de la Clase",
+      "Introducción a Mongoose",
+      "¡A codear! 💻",
+      "Conectando con la base de datos",
+      "Creando el modelo 🐶",
+      "Rutas para nuestro modelo",
+      "Obtener un perro por ID",
+      "Crear un nuevo perro",
+      "Actualizar un perro 📝",
+      "Eliminar un perro 🗑️",
+      "Código final 🏁"
+    ],
+    "hitoPI": null,
+    "urlHitoPI": null
+  },
+  {
+    "fecha": "17/06",
+    "tema": "Paso a la Inmortalidad del General Guemes (17/06)",
+    "urlClase": null,
+    "subtemas": [],
+    "hitoPI": "Sprint 2: Backend Core (API REST)",
+    "urlHitoPI": "https://docs.google.com/document/d/e/2PACX-1vSk0wIDd2EKVG13VQ4Zm2rUNcEmO5EvuKrcZoOl1DHAlHjW5MgN6Mzb8Gfgq1JIIp71r8lZbcxWuW2n/pub"
+  },
+  {
+    "fecha": "21/06",
+    "tema": "Arquitectura y Documentación de Aplicaciones Backend",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/arquitectura-documentacion",
+    "subtemas": [
+      "Grabación de la Clase",
+      "Arquitectura por capas",
+      "Express Router",
+      "Estructura de carpetas",
+      "Ejemplo aplicado: frutas y MongoDB",
+      "La importancia de documentar",
+      "Formas de documentar en Node.js",
+      "Swagger UI",
+      "Postman",
+      "JS Docs",
+      "Markdown"
+    ],
+    "hitoPI": null,
+    "urlHitoPI": null
+  },
+  {
+    "fecha": "24/06",
+    "tema": "Autenticación y Seguridad con JSON Web Token y Bcrypt",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/jwt-y-bcrypt",
+    "subtemas": [
+      "¿ Qué es un token ?",
+      "Cómo generar un token",
+      "Números al azar",
+      "Token de identificadores únicos",
+      "JSON Web Token",
+      "Cómo segurizar nuestros desarrollos backend",
+      "Analizamos nuestra aplicación backend",
+      "Pongamos en marcha la aplicación backend",
+      "MiddleWare de verificación del token",
+      "Definir la lógica para la ruta protegida",
+      "Probar JWT"
+    ],
+    "hitoPI": null,
+    "urlHitoPI": null
+  },
+  {
+    "fecha": "28/06",
+    "tema": "Evaluación de Backend",
+    "urlClase": null,
+    "subtemas": [],
+    "hitoPI": null,
+    "urlHitoPI": null
+  },
+  {
+    "fecha": "01/07",
+    "tema": "Documentación Profesional con Swagger",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/documentacion-con-swagger",
+    "subtemas": [
+      "Clase Grabada",
+      "Código de Swagger",
+      "swagger-jsdoc",
+      "swagger-ui-express"
+    ],
+    "hitoPI": null,
+    "urlHitoPI": null
+  },
+  {
+    "fecha": "05/07",
+    "tema": "Receso de invierno",
+    "urlClase": null,
+    "subtemas": [],
+    "hitoPI": null,
+    "urlHitoPI": null
+  },
+  {
+    "fecha": "02/08",
+    "tema": "Recuperación 1er examen xor 2do examen",
+    "urlClase": null,
+    "subtemas": [],
+    "hitoPI": null,
+    "urlHitoPI": null
+  },
+  {
+    "fecha": "05/08",
+    "tema": "Manipulación del DOM: Introducción a la Manipulación de Documentos",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/manipulacion-del-dom",
+    "subtemas": [
+      "DevTools",
+      "¿Qué es la consola?",
+      "Integración de JS a un proyecto frontend",
+      "Vinculación interna",
+      "Vinculación externa",
+      "¿Cómo integrar código JS en HTML?",
+      "Cuadros de Diálogo",
+      "alert()",
+      "confirm()",
+      "prompt()",
+      "Buenas prácticas"
+    ],
+    "hitoPI": null,
+    "urlHitoPI": null
+  },
+  {
+    "fecha": "09/08",
+    "tema": "Consumiendo APIs: Envío y Recepción de Datos en JavaScript",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/apis-con-js",
+    "subtemas": [
+      "Introducción a HTTP",
+      "HTTP: PETICIÓN - RESPUESTA",
+      "¿Que es una API?",
+      "Petición a una API directamente (sin Front End)",
+      "Petición a una API indirecta (desde un Front End)",
+      "REST",
+      "AJAX Fetch - Get",
+      "De Promesas a Código Lineal: Cómo migrar de .then() a async / await",
+      "🔄 ¿Qué cambia conceptualmente?"
+    ],
+    "hitoPI": "Sprint 3: Integración (JavaScript Vanilla)",
+    "urlHitoPI": "https://docs.google.com/document/d/e/2PACX-1vQ7Rbl70suk1H0Ir4U1OluLrZX48u2cST8hb_djQGuEuOnoS-UN-2o6g88iM3RE7rxxW458_lh0VV6f/pub"
+  },
+  {
+    "fecha": "12/08",
+    "tema": "Eventos en JavaScript: Interactividad con el Usuario",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/clases-y-eventos-con-js",
+    "subtemas": [
+      "Modificando clases",
+      "¿Qué son los eventos?",
+      "Cuestionario",
+      "Eventos del mouse",
+      "Eventos del teclado"
+    ],
+    "hitoPI": null,
+    "urlHitoPI": null
+  },
+  {
+    "fecha": "16/08",
+    "tema": "Paso a la Inmortalidad del General José de San Martín",
+    "urlClase": null,
+    "subtemas": [],
+    "hitoPI": null,
+    "urlHitoPI": null
+  },
+  {
+    "fecha": "19/08",
+    "tema": "Formularios Dinámicos: Validación y Gestión con JavaScript",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/formularios-con-js",
+    "subtemas": [
+      "Estructura de un formulario",
+      "Elementos de formularios",
+      "Inputs",
+      "Select",
+      "Textarea",
+      "Ejercitación - Estructura de un formulario",
+      "Obteniendo datos de un form",
+      "Evitar enviar un formulario dos veces",
+      "Ejercitación : Obteniendo datos de un form",
+      "Ejemplo:",
+      "Normalizando datos 📝"
+    ],
+    "hitoPI": null,
+    "urlHitoPI": null
+  },
+  {
+    "fecha": "23/08",
+    "tema": "Aniversario del Éxodo Jujeño",
+    "urlClase": null,
+    "subtemas": [],
+    "hitoPI": null,
+    "urlHitoPI": null
+  },
+  {
+    "fecha": "26/08",
+    "tema": "Almacenamiento Web: Uso de LocalStorage y SessionStorage",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/almacenamiento-en-web-store",
+    "subtemas": [
+      "Session storage y local storage",
+      "JSON",
+      "¿De qué se trata?",
+      "Objeto Literal vs JSON",
+      "¿En qué momento es útil?",
+      "Métodos de JSON",
+      "¡Practiquemos un login!",
+      "Ejemplo:",
+      "AJAX Fetch - Post",
+      "Repaso de conceptos",
+      "¿Qué es el protocolo HTTP?"
+    ],
+    "hitoPI": null,
+    "urlHitoPI": null
+  },
+  {
+    "fecha": "30/08",
+    "tema": "Prácticas integradoras para el examen de JavaScript",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/repaso-examen-js-front",
+    "subtemas": [
+      "Parte Teórica : Examen multiple choice",
+      "Parte Práctica : Implementación de JavaScript en FrontEnd",
+      "Instrucciones:"
+    ],
+    "hitoPI": null,
+    "urlHitoPI": null
+  },
+  {
+    "fecha": "02/09",
+    "tema": "Librerías de JavaScript",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/librerias-de-javascript",
+    "subtemas": [
+      "Que son las librerías",
+      "SweetAlert2",
+      "SweetAlert: instalación CDN",
+      "El problema de los CDN",
+      "SweetAlert: instalación con Node.js",
+      "Vite (El Empaquetador)",
+      "Implementando Vite desde Cero",
+      "Paso 1: Crear el proyecto con Vite",
+      "Paso 2: Entrar e instalar las dependencias base",
+      "Paso 3: ¡Encender el motor! (El Servidor de Desarrollo)",
+      "Paso 4: Instalando nuestra primera librería de verdad"
+    ],
+    "hitoPI": null,
+    "urlHitoPI": null
+  },
+  {
+    "fecha": "06/09",
+    "tema": "Evaluación de JavaScript",
+    "urlClase": null,
+    "subtemas": [],
+    "hitoPI": null,
+    "urlHitoPI": null
+  },
+  {
+    "fecha": "09/09",
+    "tema": "Introducción a React",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/introduccion-a-react",
+    "subtemas": [
+      "Estás listo para comenzar nuestro camino?",
+      "¡Comencemos!",
+      "¿Qué vamos a ver en esta clase?",
+      "Un camino de aprendizaje",
+      "¿Qué es React?",
+      "Herramientas y primer proyecto",
+      "¡Seguimos!",
+      "Reglas para escribir JSX",
+      "¿Cómo funciona JSX por detrás?",
+      "Usamos Babel",
+      "Paso a paso"
+    ],
+    "hitoPI": null,
+    "urlHitoPI": null
+  },
+  {
+    "fecha": "13/09",
+    "tema": "Pensando en React: Descomponiendo Interfaces",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/pensando--como-react",
+    "subtemas": [
+      "Grabación de la clase",
+      "¿Qué es un componente?",
+      "Un poco de historia",
+      "Reutilización de componentes",
+      "Componentes puros",
+      "¿Qué son las props?",
+      "👨‍🏫 Notas de Ingeniería",
+      "Children",
+      "👨‍🏫 Notas de Ingeniería (Composición vs Configuración)",
+      "Fragment",
+      "¿Qué aprendimos hoy?"
+    ],
+    "hitoPI": null,
+    "urlHitoPI": null
+  },
+  {
+    "fecha": "16/09",
+    "tema": "Recuperatorio de JavaScript",
+    "urlClase": null,
+    "subtemas": [],
+    "hitoPI": null,
+    "urlHitoPI": null
+  },
+  {
+    "fecha": "20/09",
+    "tema": "Hooks y Estados: Reactividad en Aplicaciones Web",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/hooks-y-estados",
+    "subtemas": [
+      "Grabación de la clase",
+      "CSS-in-JS",
+      "La documentación nos dice que CSS-in-JS se refiere a un patrón donde el CSS se compone usando JavaScript en lugar de definirlo en archivos externos. Hay que tener en cuenta que esta funcionalidad no es parte de React, sino que es proporcionada por bibliotecas de terceros.",
+      "Estilos dinámicos",
+      "Hooks y Estados de componentes",
+      "Intro a Hooks",
+      "Hooks",
+      "¿Por qué y para qué surgen los hooks?",
+      "¿Por qué Hooks? Si con las clases estábamos bien",
+      "Un breve contexto",
+      "¿Pero cómo se llegó a Hooks?"
+    ],
+    "hitoPI": null,
+    "urlHitoPI": null
+  },
+  {
+    "fecha": "23/09",
+    "tema": "Ciclo de Vida en React: Control y Optimización",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/ciclo-de-vida-en-react",
+    "subtemas": [
+      "Grabación de la clase:",
+      "Ciclo de vida en React",
+      "Flujo del ciclo de vida",
+      "Aprendiendo más sobre el ciclo de vida en React",
+      "Métodos más usados",
+      "Hacia lo profundo",
+      "Otros métodos",
+      "useEffect",
+      "Video use E ffect",
+      "¿Qué es y cómo funciona useEffect? Hooks de React",
+      "Casos de uso de useEffect"
+    ],
+    "hitoPI": null,
+    "urlHitoPI": null
+  },
+  {
+    "fecha": "27/09",
+    "tema": "Peticiones Asíncronas con React: Integrando APIs",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/peticiones-asincronas-en-react",
+    "subtemas": [
+      "Grabación de la clase",
+      "Peticiones asíncronas con React",
+      "Creamos nuestras peticiones asíncronas",
+      "Hooks personalizados",
+      "por qué se necesitan",
+      "Custom Hooks",
+      "¿Qué son los Hooks personalizados?",
+      "¿Cuándo se usan los Hooks personalizados?",
+      "Reglas básicas para el uso de Hooks personalizados",
+      "Hooks y React",
+      "useToggle"
+    ],
+    "hitoPI": "Sprint 4: Modernización (React) & Deploy",
+    "urlHitoPI": "https://docs.google.com/document/d/e/2PACX-1vS19XkjiIPlzdLdTaiy5Bg09MpOSnFb-xOCydk8VvdAGI3afkj7fJ7KV-4aN5in7uIkmB9pwBkpRpVt/pub"
+  },
+  {
+    "fecha": "30/09",
+    "tema": "Navegación en React: Creación de Rutas con React Router",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/navegacion-con-react-router",
+    "subtemas": [
+      "Navegación con React Router",
+      "Objetivos de la Clase",
+      "Grabación de la clase",
+      "Introducción: Enrutamiento Tradicional vs. SPAs",
+      "Set-up inicial",
+      "Centralización de Rutas",
+      "Navegación Declarativa con <Link>",
+      "¿Por qué <Link> y no <a> ?",
+      "Declaración de Rutas con <Routes> y <Route>",
+      "Rutas Anidadas y Layouts con <Outlet>",
+      "Ejemplo en CineApp: Sub-ruta anidada en Home"
+    ],
+    "hitoPI": null,
+    "urlHitoPI": null
+  },
+  {
+    "fecha": "04/10",
+    "tema": "Eventos y Formularios en React: Gestión e Interactividad",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/eventos-y-formularios-en-react",
+    "subtemas": [
+      "Eventos en React",
+      "Pasando argumentos",
+      "Formularios en React",
+      "Recordamos validaciones",
+      "Sumamos validaciones",
+      "¿Qué aprendimos hoy?",
+      "¡Vamos a practicar!"
+    ],
+    "hitoPI": null,
+    "urlHitoPI": null
+  },
+  {
+    "fecha": "07/10",
+    "tema": "Día de la Virgen del Rosario de Río Blanco y Paypaya",
+    "urlClase": null,
+    "subtemas": [],
+    "hitoPI": null,
+    "urlHitoPI": null
+  },
+  {
+    "fecha": "11/10",
+    "tema": "Día de la Raza",
+    "urlClase": null,
+    "subtemas": [],
+    "hitoPI": null,
+    "urlHitoPI": null
+  },
+  {
+    "fecha": "14/10",
+    "tema": "Gestión de Estado Global: Introducción y Buenas Prácticas",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/estado-global-en-react",
+    "subtemas": [
+      "Grabación de la clase",
+      "Introduccion a Context API",
+      "Estados globales en React",
+      "Provider, consumer y useContext()",
+      "Ejemplo de un theme context",
+      "Paso a paso",
+      "Configurando nuestro ThemeContext",
+      "Agregando nuevos componentes",
+      "Navbar.jsx",
+      "Body.jsx",
+      "Layout.jsx"
+    ],
+    "hitoPI": null,
+    "urlHitoPI": null
+  },
+  {
+    "fecha": "18/10",
+    "tema": "Manejo de Estado Global con Storage en React",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/estado-global-y-storage",
+    "subtemas": [
+      "Grabación de la clase:",
+      "localStorage y sessionStorage",
+      "Ejemplo de aplicación",
+      "useReducer",
+      "Veamos con más detalle",
+      "useReducer en acción",
+      "useReducer + useContext",
+      "¿Qué aprendimos hoy?",
+      "Cuestionario"
+    ],
+    "hitoPI": null,
+    "urlHitoPI": null
+  },
+  {
+    "fecha": "21/10",
+    "tema": "Prácticas integradoras para el examen de React",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/repaso-examen-react",
+    "subtemas": [
+      "Repaso para el examen de React",
+      "Otras practicas integradoras el examen de React"
+    ],
+    "hitoPI": null,
+    "urlHitoPI": null
+  },
+  {
+    "fecha": "25/10",
+    "tema": "Despliegue de Proyectos: De Local al Servidor",
+    "urlClase": "https://sites.google.com/fi.unju.edu.ar/despliegue-de-proyecto-backend",
+    "subtemas": [
+      "Despliegue de Proyectos Backend: De Local al Servidor",
+      "Publicar un proyecto backend en la nube",
+      "Ventajas de la nube",
+      "Plataformas gratuitas",
+      "Pasos para publicar un proyecto backend en la nube",
+      "Limitaciones de las nubes",
+      "Publicando un proyecto Cloud"
+    ],
+    "hitoPI": null,
+    "urlHitoPI": null
+  },
+  {
+    "fecha": "28/10",
+    "tema": "Demo Day: Presentación de Proyectos Integradores Anuales",
+    "urlClase": null,
+    "subtemas": [],
+    "hitoPI": null,
+    "urlHitoPI": null
+  },
+  {
+    "fecha": "01/11",
+    "tema": "Evaluación de React",
+    "urlClase": null,
+    "subtemas": [],
+    "hitoPI": null,
+    "urlHitoPI": null
+  },
+  {
+    "fecha": "04/11",
+    "tema": "Consulta para recuperatorio",
+    "urlClase": null,
+    "subtemas": [],
+    "hitoPI": null,
+    "urlHitoPI": null
+  },
+  {
+    "fecha": "08/11",
+    "tema": "Recuperación de React",
+    "urlClase": null,
+    "subtemas": [],
+    "hitoPI": null,
+    "urlHitoPI": null
+  }
+]
