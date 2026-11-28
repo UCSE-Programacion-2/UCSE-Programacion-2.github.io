@@ -25,6 +25,13 @@ import { LINKS } from '../data/course-data';
 
         <ul class="impact-list">
           <li>
+            <span class="pts plus">+10 pts</span>
+            <div>
+              <strong>Comodín: Hackathon o Congreso IT</strong>
+              <small>Suma +10 pts directos al Ritmo (incluso sobre el tope), ideal para compensar un TP caído.</small>
+            </div>
+          </li>
+          <li>
             <span class="pts plus">+5 pts</span>
             <div>
               <strong>Taller Interno Aprobado (Taller I / Taller II)</strong>
@@ -94,6 +101,10 @@ import { LINKS } from '../data/course-data';
           <label>
             <span>Talleres internos aprobados (+5 pts y +5 tope c/u): <strong id="val-workshops">2</strong></span>
             <input type="range" id="sim-workshops" min="0" max="2" value="2" />
+          </label>
+          <label>
+            <span>Hackathons / Congresos IT (+10 pts directos c/u): <strong id="val-events">0</strong></span>
+            <input type="range" id="sim-events" min="0" max="2" value="0" />
           </label>
           <label>
             <span>Entregas anticipadas (+2 pts): <strong id="val-early">5</strong></span>
@@ -170,21 +181,24 @@ import { LINKS } from '../data/course-data';
 
 <script>
   const workshopsIn = document.getElementById('sim-workshops') as HTMLInputElement | null;
+  const eventsIn = document.getElementById('sim-events') as HTMLInputElement | null;
   const earlyIn = document.getElementById('sim-early') as HTMLInputElement | null;
   const resubmitIn = document.getElementById('sim-resubmit') as HTMLInputElement | null;
   const lateIn = document.getElementById('sim-late') as HTMLInputElement | null;
   const missedIn = document.getElementById('sim-missed') as HTMLInputElement | null;
 
   function updateRhythmSim() {
-    if (!workshopsIn || !earlyIn || !resubmitIn || !lateIn || !missedIn) return;
+    if (!workshopsIn || !eventsIn || !earlyIn || !resubmitIn || !lateIn || !missedIn) return;
 
     const w = Number(workshopsIn.value);
+    const ev = Number(eventsIn.value);
     const early = Number(earlyIn.value);
     const resub = Number(resubmitIn.value);
     const late = Number(lateIn.value);
     const missed = Number(missedIn.value);
 
     document.getElementById('val-workshops')!.textContent = String(w);
+    document.getElementById('val-events')!.textContent = String(ev);
     document.getElementById('val-early')!.textContent = String(early);
     document.getElementById('val-resubmit')!.textContent = String(resub);
     document.getElementById('val-late')!.textContent = String(late);
@@ -193,7 +207,8 @@ import { LINKS } from '../data/course-data';
     const cap = 100 + w * 5;
     const startPoints = 100 + w * 5;
     const penalties = resub * 3 + late * 5 + missed * 10;
-    const finalScore = Math.max(0, Math.min(cap, startPoints - penalties + early * 2));
+    const baseAfterCycle = Math.min(cap, startPoints - penalties + early * 2);
+    const finalScore = Math.max(0, baseAfterCycle + ev * 10);
 
     const scoreEl = document.getElementById('sim-score')!;
     const capEl = document.getElementById('sim-cap-label')!;
@@ -223,7 +238,7 @@ import { LINKS } from '../data/course-data';
     }
   }
 
-  [workshopsIn, earlyIn, resubmitIn, lateIn, missedIn].forEach((el) =>
+  [workshopsIn, eventsIn, earlyIn, resubmitIn, lateIn, missedIn].forEach((el) =>
     el?.addEventListener('input', updateRhythmSim)
   );
   updateRhythmSim();

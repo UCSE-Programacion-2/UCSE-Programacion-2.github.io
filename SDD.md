@@ -216,7 +216,7 @@ Extraída directamente de `http://ucse.edu.ar/` y de los activos en `web/imgs/` 
 * **Contenido:**
   * **Taller I:** *Domina la Terminal Inteligente: CLI y Control de Versiones potenciados con IA* (6 hs — 2 jornadas: CLI + Git asistido por IA + GitHub & CV en GitHub Pages) → **`+5 pts` directos al total y `+5` al Buffer Cap**.
   * **Taller II:** *Desarrollo Ágil con IA: Maximizando el Potencial de Scrum con Herramientas Inteligentes* (6 hs — 2 jornadas: Scrum/Kanban en GitHub Projects + User Stories, Code Reviews y documentación ética con IA) → **`+5 pts` directos al total y `+5` al Buffer Cap** (permitiendo arrancar y sostener hasta **110 Puntos de Ritmo** como "seguro de regularidad/promoción").
-  * **Ecosistema de Extensión y Comodines:** Hackathon de Desarrollo Ágil (*Codefest*), Proyectos de Impacto Social / Aprendizaje-Servicio (*Pase Libre en Sprint 1*), Visitas a *Software Factories* y participación en Congresos IT (CACIC, JAIIO, Ekoparty, Jornadas UCSE → **`+5 pts` directos al Ritmo**).
+  * **Ecosistema de Extensión y Comodines:** Hackathon de Desarrollo Ágil (*Codefest*), Proyectos de Impacto Social / Aprendizaje-Servicio (*Pase Libre en Sprint 1*), Visitas a *Software Factories* y participación en Congresos IT (CACIC, JAIIO, Ekoparty, Jornadas UCSE → **`+10 pts` directos al Ritmo**, equivalente a recuperar un TP completo).
 
 ---
 
