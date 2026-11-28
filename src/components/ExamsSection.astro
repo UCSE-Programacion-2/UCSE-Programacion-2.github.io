@@ -87,11 +87,26 @@ import { EXAM_REVIEWS } from '../data/course-data';
       </div>
     </div>
 
-    <!-- Semáforo de Herramientas e IA en Exámenes (OBS + Supermaven) -->
+    <!-- Beneficio de Equipo Propio (Presencial + OBS) y Semáforo de Herramientas -->
+    <div class="byod-banner">
+      <div>
+        <strong>Todos los exámenes son presenciales · Beneficio de rendir en tu propia computadora</strong>
+        <p>
+          Podés rendir en el aula con la <strong>comodidad de tu propia notebook y tu entorno configurado</strong>
+          cumpliendo con la grabación completa de pantalla en <strong>OBS Studio</strong> (si preferís no grabar pantalla,
+          avisando 48 hs antes rendís en una PC de la facultad en modo offline).
+          <span class="fraud-warning">
+            Atención: ante cualquier intento de fraude, además de la nota 0, se pierde automáticamente el beneficio de usar
+            computadora propia y el derecho a la Promoción de la materia.
+          </span>
+        </p>
+      </div>
+    </div>
+
     <div class="policy-grid">
       <article class="policy-card allowed">
         <h3>Permitido en Exámenes Parciales</h3>
-        <p class="policy-sub">Asistencia de sintaxis y consulta profesional (grabando escritorio completo con <strong>OBS Studio</strong>):</p>
+        <p class="policy-sub">Rindiendo presencialmente en tu notebook (con grabación OBS activa):</p>
         <ul>
           <li><strong>Documentación oficial</strong> de lenguajes y librerías (MDN, React.dev, Node.js, Express, Mongoose).</li>
           <li><strong>Google y StackOverflow</strong> únicamente para consultas puntuales de sintaxis o mensajes de error.</li>
@@ -126,7 +141,7 @@ import { EXAM_REVIEWS } from '../data/course-data';
             <ul>
               <li>Puntos de Ritmo <strong>≥ 80 pts</strong> (excluyente).</li>
               <li>100% de Parciales aprobados con <strong>nota ≥ 7</strong> (en 1.ª instancia o recuperatorio).</li>
-              <li>Defensa final (Demo Day) aprobada con <strong>nota ≥ 7</strong>.</li>
+              <li>Defensa final (Demo Day) aprobada con <strong>nota ≥ 7</strong> e integridad académica invicta (sin intentos de fraude).</li>
             </ul>
           </div>
           <div>
@@ -385,6 +400,35 @@ import { EXAM_REVIEWS } from '../data/course-data';
     font-size: 0.84rem;
     font-weight: 700;
     color: var(--ucse-sky-600);
+  }
+
+  .byod-banner {
+    background: var(--ucse-sky-50);
+    border: 1px solid var(--border-strong);
+    border-inline-start: 4px solid var(--ucse-navy-900);
+    border-radius: var(--radius-md);
+    padding: 1.2rem 1.4rem;
+    margin-block-end: 1.25rem;
+  }
+
+  .byod-banner strong {
+    display: block;
+    color: var(--ucse-navy-950);
+    font-size: 1rem;
+    margin-block-end: 0.3rem;
+  }
+
+  .byod-banner p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+  }
+
+  .fraud-warning {
+    display: block;
+    margin-block-start: 0.45rem;
+    font-weight: 700;
+    color: var(--status-danger);
   }
 
   .policy-grid {

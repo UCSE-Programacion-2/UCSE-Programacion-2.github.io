@@ -189,8 +189,8 @@ Extraída directamente de `http://ucse.edu.ar/` y de los activos en `web/imgs/` 
   2. **Explicador + Mini-Calculadora del Sistema Condicional *Threshold*:**
      * Práctica = **70 pts** | Teoría (Quizizz) = **30 pts**.
      * **Regla de Desbloqueo:** se requiere al menos el **50% de la práctica (35/70 pts)** y código que compile/ejecute sin *crash* para sumar los puntos de teoría. Incluye sliders interactivos para probar los escenarios (*El Ideal*, *El Justo*, *El Teórico bloqueado*).
-  3. **Protocolo OBS y Semáforo de Herramientas e IA (CG8 / RA9):**
-     * Grabación obligatoria de escritorio completo en **OBS Studio** (720p+, sin cortes) o solicitud de examen offline supervisado en laboratorio con 48 hs de anticipación.
+  3. **Modalidad Presencial en Equipo Propio (OBS) y Semáforo de Herramientas e IA (CG8 / RA9):**
+     * Todos los exámenes son **presenciales**. Como beneficio, el alumno puede rendir en la **comodidad de su propia computadora y entorno**, grabando escritorio completo en **OBS Studio** (720p+, sin cortes). Si decide no grabar pantalla (Ley 25.326), avisa 48 hs antes y rinde presencialmente en una **computadora de la facultad en modalidad offline**. Ante cualquier intento de fraude: **nota 0 + pérdida del beneficio de usar su propia PC + pérdida del derecho a la Promoción**.
      * Tabla comparativa cristalina **"En Examen Parcial vs. En Proyecto Integrador"**:
        * **Permitido en Parciales:** Documentación oficial (MDN, React, Express, Mongoose), Google/StackOverflow para errores puntuales y **autocompletado *inline* sin chat ni prompt (ej. *Supermaven*)**.
        * **Prohibido en Parciales (Nota 0):** Chats/agentes de IA (ChatGPT, Claude, Copilot Chat, Cursor Agent), **apuntes propios, TPs anteriores, modelos de examen resueltos y guías paso a paso (*playbooks*)**, y mensajería con terceros.
