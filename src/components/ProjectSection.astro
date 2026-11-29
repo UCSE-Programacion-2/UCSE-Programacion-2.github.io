@@ -15,9 +15,57 @@ import { LINKS } from '../data/course-data';
       </p>
     </div>
 
+    <div class="pi-showcase">
+      <div class="pi-visual-frame">
+        <img
+          src="/imgs/D.jpeg"
+          alt="Ilustración del Proyecto Integrador: tablero Kanban ágil, despliegue en la nube y Demo Day"
+          width="640"
+          height="360"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <div class="pi-showcase-copy">
+        <span class="badge badge-mod-4">De Idea a Producción · 4 Sprints + Demo Day</span>
+        <h3>Construí un producto real para un comercio de Jujuy</h3>
+        <p>
+          Cada célula de trabajo atraviesa el ciclo completo de ingeniería: desde el prototipo estático y el backend
+          MVC hasta la SPA en React desplegada en Vercel + Render, culminando en una defensa en vivo frente a la cátedra.
+        </p>
+        <div class="pi-mini-stats">
+          <div>
+            <strong>5 Instancias</strong>
+            <span>20% cada Sprint / Demo Day</span>
+          </div>
+          <div>
+            <strong>25/10/2027</strong>
+            <span>Demo Day en vivo</span>
+          </div>
+          <div>
+            <strong>Ley 25.326</strong>
+            <span>Datos reales anonimizados</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <div class="pi-grid">
       <div class="card">
         <h3>Rúbrica Unificada (5 Instancias × 20% = 100%)</h3>
+        <p class="card-summary">
+          Evaluación progresiva en <strong>4 Sprints</strong> (Prototipado, Backend MVC, JS Vanilla y React + Deploy) más el
+          <strong>Demo Day</strong> final, cada uno equivalente al <strong>20%</strong> de la nota del proyecto.
+        </p>
+        <details class="clean-details">
+          <summary class="clean-toggle">
+            <span class="toggle-closed">Ver desglose de los 5 Sprints y fechas</span>
+            <span class="toggle-open">Ocultar desglose</span>
+            <svg class="toggle-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </summary>
+          <div class="clean-expand-body">
         <div class="sprint-rubric">
           <div class="sr-row">
             <span class="sr-pct">20%</span>
@@ -55,10 +103,25 @@ import { LINKS } from '../data/course-data';
             </div>
           </div>
         </div>
+          </div>
+        </details>
       </div>
 
       <div class="card rules-card">
         <h3>Las 6 Reglas de Ingeniería del Equipo</h3>
+        <p class="card-summary">
+          Metodología profesional obligatoria: <em>Issues</em> en GitHub Projects, rama <code>main</code> protegida,
+          <em>Code Reviews</em> entre pares y declaración explícita de uso ético de IA en cada PR.
+        </p>
+        <details class="clean-details">
+          <summary class="clean-toggle">
+            <span class="toggle-closed">Ver las 6 reglas de Git Flow, PRs e IA ética</span>
+            <span class="toggle-open">Ocultar reglas</span>
+            <svg class="toggle-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </summary>
+          <div class="clean-expand-body">
         <ol class="rules-list">
           <li>
             <strong>Ticket-Driven Development:</strong> <em>"Si no hay Issue en GitHub Projects, ese código no existe"</em>.
@@ -79,6 +142,8 @@ import { LINKS } from '../data/course-data';
             <strong>Sprint Reviews en Video:</strong> al cerrar los Sprints 0 a 4, todo el equipo presenta roles (PO, SM, Dev), demo funcional, retrospectiva y plan de mejora.
           </li>
         </ol>
+          </div>
+        </details>
 
         <div class="pi-cta">
           <a href={LINKS.projectTemplateRepo} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
@@ -91,10 +156,91 @@ import { LINKS } from '../data/course-data';
 </section>
 
 <style>
+  .pi-showcase {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 1.5rem;
+    align-items: center;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 1.35rem;
+    box-shadow: var(--shadow-sm);
+    margin-block-end: 1.5rem;
+  }
+
+  @media (width < 860px) {
+    .pi-showcase {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .pi-visual-frame {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--ucse-navy-950);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .pi-visual-frame img {
+    inline-size: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .pi-showcase-copy h3 {
+    margin: 0.65rem 0 0.55rem;
+    font-size: 1.3rem;
+    color: var(--ucse-navy-950);
+  }
+
+  .pi-showcase-copy p {
+    margin: 0 0 1rem;
+    font-size: 0.93rem;
+    color: var(--text-secondary);
+  }
+
+  .pi-mini-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  @media (width < 520px) {
+    .pi-mini-stats {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .pi-mini-stats > div {
+    background: var(--bg-page);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 0.6rem 0.75rem;
+  }
+
+  .pi-mini-stats strong {
+    display: block;
+    font-size: 0.92rem;
+    color: var(--ucse-navy-900);
+  }
+
+  .pi-mini-stats span {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+  }
+
   .pi-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
     gap: 1.5rem;
+    align-items: start;
+  }
+
+  .card-summary {
+    margin: 0 0 0.75rem;
+    font-size: 0.91rem;
+    color: var(--text-secondary);
   }
 
   .card h3 {

@@ -3,12 +3,36 @@ import { LINKS } from '../data/course-data';
 ---
 
 <section id="inicio" class="hero">
-  <div class="container hero-layout">
-    <div class="hero-copy">
+  <div class="hero-bg-layer" aria-hidden="true">
+    <img
+      src="/imgs/A.jpeg"
+      alt=""
+      class="hero-bg-img"
+      loading="eager"
+      decoding="async"
+    />
+    <canvas id="hero-matrix-canvas" class="hero-canvas"></canvas>
+    <div class="hero-bg-scrim"></div>
+  </div>
+
+  <div class="container hero-inner">
+    <div class="hero-topbar">
       <div class="hero-pill">
         <span class="dot" aria-hidden="true"></span>
         <span>Ingeniería en Informática · UCSE DASS · Ciclo Lectivo 2027</span>
       </div>
+      <button
+        type="button"
+        id="hero-motion-toggle"
+        class="motion-toggle"
+        aria-label="Pausar animación de fondo"
+      >
+        Pausar fondo
+      </button>
+    </div>
+
+    <div class="hero-layout">
+      <div class="hero-copy">
 
       <h1>
         Bienvenido a <span>Programación II</span>:<br />
@@ -52,25 +76,26 @@ import { LINKS } from '../data/course-data';
         </div>
       </div>
     </div>
-
-    <div class="hero-visual">
-      <div class="emblem-card">
-        <img
-          src="/imgs/prog2.jpg"
-          alt="Emblema de Programación II: MongoDB, Express, React y Node.js"
-          width="520"
-          height="520"
-          fetchpriority="high"
-        />
-        <div class="emblem-caption">
-          <span>Inicio de clases: <strong>Lunes 22/03/2027</strong></span>
-          <span>Demo Day: <strong>Lunes 25/10/2027</strong></span>
-        </div>
-      </div>
     </div>
   </div>
 
   <div class="container bento-intro">
+    <article class="bento-card bento-emblem">
+      <div class="emblem-card">
+        <img
+          src="/imgs/prog2.jpg"
+          alt="Emblema de Programación II: MongoDB, Express, React y Node.js"
+          width="260"
+          height="260"
+          fetchpriority="high"
+        />
+        <div class="emblem-caption">
+          <span>Inicio: <strong>Lun 22/03/2027</strong></span>
+          <span>Demo Day: <strong>Lun 25/10/2027</strong></span>
+        </div>
+      </div>
+    </article>
+
     <article class="bento-card">
       <h2>Equipo de Cátedra 2027</h2>
       <ul class="clean-list">
@@ -121,25 +146,89 @@ import { LINKS } from '../data/course-data';
 
 <style>
   .hero {
-    background:
-      radial-gradient(circle at 85% 18%, rgb(69 148 225 / 0.28), transparent 42%),
-      radial-gradient(circle at 12% 80%, rgb(229 193 88 / 0.14), transparent 38%),
-      linear-gradient(155deg, var(--ucse-navy-950) 0%, var(--ucse-navy-900) 58%, var(--ucse-royal-700) 100%);
+    position: relative;
+    overflow: hidden;
+    content-visibility: auto;
+    contain-intrinsic-size: auto none auto 720px;
+    background: linear-gradient(155deg, var(--ucse-navy-950) 0%, var(--ucse-navy-900) 58%, var(--ucse-royal-700) 100%);
     color: #ffffff;
-    padding-block: clamp(2.75rem, 5vw, 4.5rem) 3.5rem;
+    padding-block: clamp(2.5rem, 5vw, 4.25rem) 3.5rem;
+  }
+
+  .hero-bg-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .hero-bg-img {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    opacity: 0.68;
+    filter: saturate(1.15) contrast(1.06);
+  }
+
+  .hero-canvas {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    display: block;
+    z-index: 1;
+  }
+
+  .hero-bg-scrim {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 85% 18%, rgb(69 148 225 / 0.16), transparent 44%),
+      radial-gradient(circle at 12% 80%, rgb(229 193 88 / 0.1), transparent 40%),
+      linear-gradient(105deg, rgb(4 25 78 / 0.72) 0%, rgb(1 48 91 / 0.45) 52%, rgb(4 25 78 / 0.28) 100%);
+  }
+
+  .hero-inner,
+  .bento-intro {
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-block-end: 1.15rem;
+  }
+
+  .motion-toggle {
+    appearance: none;
+    background: rgb(4 25 78 / 0.55);
+    color: rgb(255 255 255 / 0.85);
+    border: 1px solid rgb(255 255 255 / 0.22);
+    border-radius: 999px;
+    padding: 0.3rem 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .motion-toggle:hover,
+  .motion-toggle:focus-visible {
+    background: rgb(255 255 255 / 0.14);
+    border-color: var(--ucse-gold-400);
+    color: #ffffff;
   }
 
   .hero-layout {
-    display: grid;
-    grid-template-columns: 1.25fr 0.85fr;
-    gap: clamp(2rem, 4vw, 3.5rem);
-    align-items: center;
-  }
-
-  @media (width < 920px) {
-    .hero-layout {
-      grid-template-columns: 1fr;
-    }
+    max-inline-size: 45rem;
   }
 
   .hero-pill {
@@ -152,7 +241,6 @@ import { LINKS } from '../data/course-data';
     border: 1px solid rgb(255 255 255 / 0.2);
     padding: 0.35rem 0.85rem;
     border-radius: 999px;
-    margin-block-end: 1.15rem;
   }
 
   .hero-pill .dot {
@@ -161,6 +249,17 @@ import { LINKS } from '../data/course-data';
     border-radius: 50%;
     background: var(--ucse-gold-400);
     box-shadow: 0 0 0 4px rgb(229 193 88 / 0.25);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-pill .dot {
+      animation: hero-dot-pulse 2.6s ease-in-out infinite;
+    }
+  }
+
+  @keyframes hero-dot-pulse {
+    0%, 100% { box-shadow: 0 0 0 4px rgb(229 193 88 / 0.25); }
+    50% { box-shadow: 0 0 0 7px rgb(229 193 88 / 0.08); }
   }
 
   .hero h1 {
@@ -207,15 +306,70 @@ import { LINKS } from '../data/course-data';
     color: rgb(255 255 255 / 0.75);
   }
 
+  .bento-emblem {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.9rem;
+  }
+
   .emblem-card {
     background: #ffffff;
     color: var(--ucse-navy-950);
-    border-radius: var(--radius-lg);
-    padding: 1rem;
-    box-shadow: var(--shadow-lg);
+    border-radius: var(--radius-md);
+    padding: 0.7rem;
+    box-shadow: var(--shadow-md);
     border: 2px solid rgb(229 193 88 / 0.55);
-    max-inline-size: 26rem;
+    inline-size: 100%;
+    max-inline-size: 15.5rem;
     margin-inline: auto;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-copy > * {
+      animation: hero-rise 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .hero-copy > *:nth-child(1) { animation-delay: 40ms; }
+    .hero-copy > *:nth-child(2) { animation-delay: 110ms; }
+    .hero-copy > *:nth-child(3) { animation-delay: 180ms; }
+    .hero-copy > *:nth-child(4) { animation-delay: 250ms; }
+
+    .emblem-card {
+      animation: hero-float 6s ease-in-out infinite;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+
+    .btn-gold {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-gold::after {
+      content: "";
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: -60%;
+      inline-size: 45%;
+      background: linear-gradient(105deg, transparent, rgb(255 255 255 / 0.38), transparent);
+      transform: skewX(-20deg);
+      animation: btn-shimmer 4.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+  }
+
+  @keyframes hero-rise {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  @keyframes hero-float {
+    0%, 100% { transform: translateY(0px); }
+    50%      { transform: translateY(-8px); }
+  }
+
+  @keyframes btn-shimmer {
+    0%, 70% { inset-inline-start: -60%; }
+    100%    { inset-inline-start: 130%; }
   }
 
   .emblem-card img {
@@ -235,7 +389,7 @@ import { LINKS } from '../data/course-data';
 
   .bento-intro {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(15.5rem, 1fr));
     gap: 1.15rem;
     margin-block-start: 2.75rem;
   }
@@ -298,3 +452,176 @@ import { LINKS } from '../data/course-data';
   .corr-tag.gold   { background: rgb(229 193 88 / 0.25); color: var(--ucse-gold-400); }
   .corr-tag.sky    { background: rgb(255 255 255 / 0.15); color: #e2e8f0; }
 </style>
+
+<script>
+  const hero = document.getElementById('inicio');
+  const canvas = document.getElementById('hero-matrix-canvas') as HTMLCanvasElement | null;
+  const toggleBtn = document.getElementById('hero-motion-toggle') as HTMLButtonElement | null;
+
+  if (hero && canvas) {
+    const ctx = canvas.getContext('2d');
+    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const tokens = ['const', 'async', '=>', '{ }', 'MERN', 'API', 'JWT', 'React', '01', 'git', '[]', 'Node'];
+
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let rafId: number | null = null;
+    let isOffscreen = false;
+    let userPaused = reducedMotionQuery.matches;
+
+    interface Particle {
+      x: number;
+      y: number;
+      vx: number;
+      vy: number;
+      token: string;
+      isGold: boolean;
+      alpha: number;
+    }
+
+    let particles: Particle[] = [];
+
+    const syncToggleUi = () => {
+      if (!toggleBtn) return;
+      toggleBtn.textContent = userPaused ? 'Reanudar fondo' : 'Pausar fondo';
+      toggleBtn.setAttribute('aria-label', userPaused ? 'Reanudar animación de fondo' : 'Pausar animación de fondo');
+    };
+
+    const resize = () => {
+      const rect = hero.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = Math.max(rect.width, 320);
+      height = Math.max(rect.height, 400);
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      if (ctx) {
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      const count = width < 720 ? 20 : 34;
+      particles = Array.from({ length: count }, (_, i) => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.28,
+        vy: 0.14 + Math.random() * 0.24,
+        token: tokens[i % tokens.length],
+        isGold: i % 5 === 0,
+        alpha: 0.24 + Math.random() * 0.22,
+      }));
+    };
+
+    const drawFrame = (advance: boolean) => {
+      if (!ctx) return;
+      ctx.clearRect(0, 0, width, height);
+      ctx.font = '600 12px "JetBrains Mono", ui-monospace, monospace';
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        if (advance) {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.y > height + 20) {
+            p.y = -16;
+            p.x = Math.random() * width;
+          }
+          if (p.x < -30) p.x = width + 20;
+          if (p.x > width + 30) p.x = -20;
+        }
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const q = particles[j];
+          const dx = p.x - q.x;
+          const dy = p.y - q.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 145) {
+            ctx.strokeStyle = `rgba(69, 148, 225, ${(1 - dist / 145) * 0.14})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(q.x, q.y);
+            ctx.stroke();
+          }
+        }
+
+        ctx.fillStyle = p.isGold
+          ? `rgba(229, 193, 88, ${p.alpha + 0.08})`
+          : `rgba(147, 197, 253, ${p.alpha})`;
+        ctx.fillText(p.token, p.x + 6, p.y + 4);
+
+        ctx.fillStyle = p.isGold ? 'rgba(229, 193, 88, 0.35)' : 'rgba(69, 148, 225, 0.32)';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    };
+
+    const stopLoop = () => {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    };
+
+    const tick = () => {
+      if (userPaused || isOffscreen) {
+        stopLoop();
+        return;
+      }
+      drawFrame(true);
+      rafId = requestAnimationFrame(tick);
+    };
+
+    const startLoop = () => {
+      if (userPaused || isOffscreen || rafId !== null) return;
+      rafId = requestAnimationFrame(tick);
+    };
+
+    resize();
+    drawFrame(false);
+    syncToggleUi();
+    startLoop();
+
+    window.addEventListener('resize', () => {
+      resize();
+      drawFrame(false);
+    });
+
+    toggleBtn?.addEventListener('click', () => {
+      userPaused = !userPaused;
+      syncToggleUi();
+      if (userPaused) {
+        stopLoop();
+      } else {
+        startLoop();
+      }
+    });
+
+    if ('contentVisibility' in document.documentElement.style) {
+      hero.addEventListener('contentvisibilityautostatechange', (event: Event) => {
+        const cvEvent = event as Event & { skipped?: boolean };
+        isOffscreen = Boolean(cvEvent.skipped);
+        if (isOffscreen) {
+          stopLoop();
+        } else {
+          startLoop();
+        }
+      });
+    } else {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            isOffscreen = !entry.isIntersecting;
+            if (isOffscreen) {
+              stopLoop();
+            } else {
+              startLoop();
+            }
+          });
+        },
+        { rootMargin: '200px' }
+      );
+      observer.observe(hero);
+    }
+  }
+</script>

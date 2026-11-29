@@ -23,7 +23,17 @@ import { LINKS } from '../data/course-data';
           <strong>110 puntos</strong>. Cada entrega semanal se evalúa bajo <em>Specifications Grading</em> (cumple = aprobado):
         </p>
 
-        <ul class="impact-list">
+        <details class="clean-details">
+          <summary class="clean-toggle">
+            <span class="toggle-closed">Ver tabla completa de puntajes, plazos y penalizaciones</span>
+            <span class="toggle-open">Ocultar tabla de puntajes</span>
+            <svg class="toggle-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </summary>
+
+          <div class="clean-expand-body">
+            <ul class="impact-list">
           <li>
             <span class="pts plus">+10 pts</span>
             <div>
@@ -89,6 +99,8 @@ import { LINKS } from '../data/course-data';
           <strong>Token Personal de Autoría:</strong> cada entrega debe incluir tu Token único asignado por la cátedra
           (omitirlo descuenta <code>-2 pts</code> adicionales).
         </p>
+          </div>
+        </details>
       </div>
 
       <div class="card simulator-card">
@@ -124,6 +136,20 @@ import { LINKS } from '../data/course-data';
           </label>
         </div>
 
+        <div class="sim-meter" aria-hidden="true">
+          <div class="sim-meter-track">
+            <div class="sim-meter-fill ok" id="sim-meter-fill" style="inline-size: 90%;"></div>
+            <span class="sim-marker" style="inset-inline-start: 54.5%;" title="Regular: 60 pts"></span>
+            <span class="sim-marker promo" style="inset-inline-start: 72.7%;" title="Promoción: 80 pts"></span>
+          </div>
+          <div class="sim-meter-labels">
+            <span>0</span>
+            <span style="inset-inline-start: 54.5%;">60 Regular</span>
+            <span style="inset-inline-start: 72.7%;">80 Promoción</span>
+            <span>110</span>
+          </div>
+        </div>
+
         <div class="sim-output" id="sim-output" aria-live="polite">
           <div class="score-display">
             <span class="score-label">Puntaje Proyectado</span>
@@ -140,20 +166,39 @@ import { LINKS } from '../data/course-data';
 
     <div class="classmoji-banner">
       <div class="cm-head">
-        <div>
+        <div class="cm-head-copy">
           <span class="eyebrow">Flujo Técnico Semanal</span>
           <h3>¿Cómo trabajamos en Classmoji.io?</h3>
           <p>
             Cada actividad práctica combina un repositorio real en GitHub con verificación automatizada para que sepas
             al instante si tu código cumple los criterios antes de que cierre la entrega.
           </p>
+          <a href={LINKS.classmojiInvite} target="_blank" rel="noopener noreferrer" class="btn btn-primary cm-cta">
+            Unirme al Aula en Classmoji.io ↗
+          </a>
         </div>
-        <a href={LINKS.classmojiInvite} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-          Unirme al Aula en Classmoji.io ↗
-        </a>
+        <div class="cm-visual">
+          <img
+            src="/imgs/C.jpeg"
+            alt="Ilustración del Sistema de Puntos de Ritmo y gamificación"
+            width="420"
+            height="315"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
       </div>
 
-      <div class="cm-steps">
+      <details class="clean-details">
+        <summary class="clean-toggle">
+          <span class="toggle-closed">Ver los 4 pasos del flujo técnico semanal en Classmoji</span>
+          <span class="toggle-open">Ocultar flujo semanal</span>
+          <svg class="toggle-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </summary>
+        <div class="clean-expand-body">
+          <div class="cm-steps">
         <div class="cm-step">
           <span class="step-num">01</span>
           <strong>Aceptás el Desafío en Classmoji</strong>
@@ -175,6 +220,8 @@ import { LINKS } from '../data/course-data';
           <p>Hacés commit con tu Token y <code>Closes #N</code>. Classmoji corre los tests granulares y te informa qué tareas dieron <code>CORRECTO</code>.</p>
         </div>
       </div>
+        </div>
+      </details>
     </div>
   </div>
 </section>
@@ -214,9 +261,17 @@ import { LINKS } from '../data/course-data';
     const capEl = document.getElementById('sim-cap-label')!;
     const statusEl = document.getElementById('sim-status')!;
     const adviceEl = document.getElementById('sim-advice')!;
+    const meterFill = document.getElementById('sim-meter-fill') as HTMLElement | null;
 
     scoreEl.textContent = String(finalScore);
     capEl.textContent = `Arranque / Tope: ${cap} pts`;
+
+    if (meterFill) {
+      const pct = Math.min(100, Math.max(0, (finalScore / 110) * 100));
+      meterFill.style.inlineSize = `${pct.toFixed(1)}%`;
+      meterFill.className =
+        finalScore >= 80 ? 'sim-meter-fill ok' : finalScore >= 60 ? 'sim-meter-fill warn' : 'sim-meter-fill danger';
+    }
 
     if (finalScore >= 80) {
       statusEl.textContent = 'Habilitado a Promoción (≥ 80 pts)';
@@ -249,6 +304,7 @@ import { LINKS } from '../data/course-data';
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
     gap: 1.5rem;
+    align-items: start;
     margin-block-end: 2rem;
   }
 
@@ -420,13 +476,97 @@ import { LINKS } from '../data/course-data';
     box-shadow: var(--shadow-sm);
   }
 
-  .cm-head {
+  .sim-meter {
+    margin-block-start: 1.15rem;
+  }
+
+  .sim-meter-track {
+    position: relative;
+    block-size: 0.7rem;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-subtle);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .sim-meter-fill {
+    block-size: 100%;
+    border-radius: 999px;
+    @media (prefers-reduced-motion: no-preference) {
+      transition: inline-size 0.2s ease, background-color 0.2s ease;
+    }
+  }
+
+  .sim-meter-fill.ok     { background: var(--status-ok); }
+  .sim-meter-fill.warn   { background: var(--ucse-gold-500); }
+  .sim-meter-fill.danger { background: var(--status-danger); }
+
+  .sim-marker {
+    position: absolute;
+    inset-block: 0;
+    inline-size: 2px;
+    background: var(--ucse-navy-950);
+    opacity: 0.45;
+  }
+
+  .sim-marker.promo {
+    background: var(--ucse-navy-950);
+    opacity: 0.7;
+  }
+
+  .sim-meter-labels {
+    position: relative;
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
-    gap: 1.25rem;
-    flex-wrap: wrap;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    margin-block-start: 0.35rem;
+  }
+
+  .sim-meter-labels span[style] {
+    position: absolute;
+    transform: translateX(-50%);
+  }
+
+  .cm-head {
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    align-items: center;
+    gap: 1.5rem;
     margin-block-end: 1.5rem;
+  }
+
+  @media (width < 780px) {
+    .cm-head {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .cm-cta {
+    margin-block-start: 1rem;
+  }
+
+  .cm-visual {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-page);
+    max-inline-size: 20rem;
+    justify-self: end;
+  }
+
+  @media (width < 780px) {
+    .cm-visual {
+      justify-self: start;
+      max-inline-size: 100%;
+    }
+  }
+
+  .cm-visual img {
+    inline-size: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
   }
 
   .cm-head h3 {

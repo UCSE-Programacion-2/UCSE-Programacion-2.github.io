@@ -10,6 +10,27 @@
       </p>
     </div>
 
+    <div class="ws-hero-strip">
+      <div class="ws-visual">
+        <img
+          src="/imgs/E.jpeg"
+          alt="Ilustración de Talleres Intensivos: insignia académica, terminal CLI y ramas Git"
+          width="480"
+          height="360"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <div class="ws-highlight">
+        <span class="badge badge-mod-1">Arrancá con ventaja desde la Semana 1</span>
+        <h3>+10 Puntos Directos y Buffer Cap de 110 Pts</h3>
+        <p>
+          Completar ambos talleres iniciales te da un <strong>colchón de 10 puntos extra</strong> antes del primer TP.
+          Ese excedente absorbe imprevistos sin comprometer tu acceso a la <strong>Promoción Directa (≥ 80 pts)</strong>.
+        </p>
+      </div>
+    </div>
+
     <div class="workshops-grid">
       <article class="workshop-card">
         <div class="ws-top">
@@ -17,10 +38,21 @@
           <span class="credit-badge">+5 pts directos y +5 Buffer Cap</span>
         </div>
         <h3>Domina la Terminal Inteligente: CLI y Control de Versiones con IA</h3>
+        <details class="clean-details">
+          <summary class="clean-toggle">
+            <span class="toggle-closed">Ver temario de las 2 jornadas (6 hs)</span>
+            <span class="toggle-open">Ocultar temario</span>
+            <svg class="toggle-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </summary>
+          <div class="clean-expand-body">
         <ul>
           <li><strong>Jornada 1:</strong> perder el miedo a la consola asistida por IA y flujo local con Git (<code>init</code>, <code>add</code>, <code>commit</code>).</li>
           <li><strong>Jornada 2:</strong> repositorios remotos en GitHub, colaboración con <em>Pull Requests</em> y publicación de tu portafolio/CV en GitHub Pages.</li>
         </ul>
+          </div>
+        </details>
       </article>
 
       <article class="workshop-card">
@@ -29,13 +61,33 @@
           <span class="credit-badge">+5 pts directos y +5 Buffer Cap</span>
         </div>
         <h3>Desarrollo Ágil con IA: Maximizando Scrum con Herramientas Inteligentes</h3>
+        <details class="clean-details">
+          <summary class="clean-toggle">
+            <span class="toggle-closed">Ver temario de las 2 jornadas (6 hs)</span>
+            <span class="toggle-open">Ocultar temario</span>
+            <svg class="toggle-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </summary>
+          <div class="clean-expand-body">
         <ul>
           <li><strong>Jornada 1:</strong> marcos Scrum y Kanban aplicados directamente sobre tableros de <em>GitHub Projects</em>, estimación y dailies.</li>
           <li><strong>Jornada 2:</strong> uso ético de IA Generativa para redactar <em>User Stories</em>, criterios de aceptación, <em>Code Reviews</em> y bitácoras técnicas.</li>
         </ul>
+          </div>
+        </details>
       </article>
     </div>
 
+    <details class="clean-details">
+      <summary class="clean-toggle">
+        <span class="toggle-closed">Ver actividades de extensión y comodines (Hackathon, Aprendizaje-Servicio, Congresos IT)</span>
+        <span class="toggle-open">Ocultar actividades de extensión</span>
+        <svg class="toggle-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </summary>
+      <div class="clean-expand-body">
     <div class="extension-strip">
       <div class="ext-item">
         <strong>Hackathon Ágil (Codefest) · <code>+10 pts</code></strong>
@@ -50,14 +102,61 @@
         <p>Asistencia certificada a CACIC, JAIIO, Ekoparty, Jornadas UCSE o PRs Open Source: suma <strong>+10 pts directos al Ritmo</strong> (incluso sobre el tope).</p>
       </div>
     </div>
+      </div>
+    </details>
   </div>
 </section>
 
 <style>
+  .ws-hero-strip {
+    display: grid;
+    grid-template-columns: 0.9fr 1.2fr;
+    gap: 1.5rem;
+    align-items: center;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    box-shadow: var(--shadow-sm);
+    margin-block-end: 1.5rem;
+  }
+
+  @media (width < 800px) {
+    .ws-hero-strip {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .ws-visual {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
+    background: var(--ucse-sky-50);
+  }
+
+  .ws-visual img {
+    inline-size: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .ws-highlight h3 {
+    margin: 0.65rem 0 0.5rem;
+    font-size: 1.25rem;
+    color: var(--ucse-navy-950);
+  }
+
+  .ws-highlight p {
+    margin: 0;
+    font-size: 0.94rem;
+    color: var(--text-secondary);
+  }
+
   .workshops-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
     gap: 1.5rem;
+    align-items: start;
     margin-block-end: 1.5rem;
   }
 
