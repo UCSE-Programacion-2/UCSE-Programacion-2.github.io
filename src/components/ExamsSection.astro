@@ -87,19 +87,24 @@ import { EXAM_REVIEWS } from '../data/course-data';
       </div>
     </div>
 
-    <!-- Beneficio de Equipo Propio (Presencial + OBS) y Semáforo de Herramientas -->
+    <!-- Beneficio de Equipo Propio (Presencial + OBS) y Privacidad Ley 25.326 -->
     <div class="byod-banner">
       <div>
         <strong>Todos los exámenes son presenciales · Beneficio de rendir en tu propia computadora</strong>
         <p>
           Podés rendir en el aula con la <strong>comodidad de tu propia notebook y tu entorno configurado</strong>
-          cumpliendo con la grabación completa de pantalla en <strong>OBS Studio</strong> (si preferís no grabar pantalla,
-          avisando 48 hs antes rendís en una PC de la facultad en modo offline).
-          <span class="fraud-warning">
-            Atención: ante cualquier intento de fraude, además de la nota 0, se pierde automáticamente el beneficio de usar
-            computadora propia y el derecho a la Promoción de la materia.
-          </span>
+          grabando tu pantalla con <strong>OBS Studio</strong> (si preferís no grabar pantalla, avisando 48 hs antes rendís
+          en una PC de la facultad en modo offline).
         </p>
+        <ul class="privacy-rules">
+          <li><strong>Privacidad (Ley 25.326):</strong> <strong>no se graba tu cara (webcam) ni tu micrófono</strong>; cerrá antes cualquier app o pestaña con datos personales/sensibles.</li>
+          <li><strong>Custodia y eliminación:</strong> los videos son supervisados únicamente por los profesores de la cátedra y se eliminan al finalizar el ciclo de cursado / cierre de cuatrimestre.</li>
+          <li><strong>Entrega e integridad:</strong> la grabación se entrega <strong>el mismo día del examen</strong> y debe <strong>mostrar y coincidir con el último commit</strong> enviado al repositorio.</li>
+        </ul>
+        <span class="fraud-warning">
+          Atención: no entregar el video en el día, cualquier intento de manipulación del archivo o intento de fraude
+          anula el examen (nota 0) y hace perder el beneficio de usar computadora propia y el derecho a la Promoción.
+        </span>
       </div>
     </div>
 
@@ -421,6 +426,15 @@ import { EXAM_REVIEWS } from '../data/course-data';
   .byod-banner p {
     margin: 0;
     font-size: 0.9rem;
+    color: var(--text-secondary);
+  }
+
+  .privacy-rules {
+    margin: 0.6rem 0 0;
+    padding-inline-start: 1.2rem;
+    display: grid;
+    gap: 0.3rem;
+    font-size: 0.87rem;
     color: var(--text-secondary);
   }
 
