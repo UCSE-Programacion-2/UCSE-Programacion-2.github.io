@@ -1,20 +1,66 @@
 ---
-import { BIBLIOGRAPHY_BY_MODULE } from '../data/course-data';
+import { BIBLIOGRAPHY_BY_MODULE, MANDATORY_BIBLIOGRAPHY_UCSE } from '../data/course-data';
+
+const totalResources = BIBLIOGRAPHY_BY_MODULE.reduce((acc, g) => acc + g.items.length, 0);
 ---
 
 <section id="bibliografia" class="section">
   <div class="container">
     <div class="section-header">
-      <span class="eyebrow">Biblioteca y Documentación Oficial</span>
-      <h2 class="section-title">Bibliografía y Recursos Externos por Módulo</h2>
+      <span class="eyebrow">Biblioteca UCSE, Normas y Práctica ({totalResources} Recursos Curados)</span>
+      <h2 class="section-title">Bibliografía Oficial y Recursos Externos por Módulo</h2>
       <p class="section-desc">
-        Libros disponibles en Biblioteca UCSE, documentación técnica oficial (las mismas fuentes permitidas durante los
-        parciales) y repositorios base organizados para cada etapa del año.
+        Catálogo completo alineado a la Planificación 2027: <strong>libros obligatorios y de consulta disponibles en Biblioteca UCSE</strong>,
+        documentación oficial habilitada durante los exámenes parciales, playgrounds interactivos y repositorios de práctica.
       </p>
     </div>
 
+    <!-- Desplegable Institucional: Los 5 Libros Obligatorios con ISBN y Disponibilidad en Biblioteca UCSE -->
+    <details class="disclosure mandatory-bib-disclosure">
+      <summary>
+        <span>Ver Catálogo Oficial de Bibliografía Básica Obligatoria UCSE (5 obras · ISBN y Disponibilidad)</span>
+      </summary>
+      <div class="disclosure-body">
+        <div tabindex="0" role="region" aria-labelledby="mandatory-bib-caption" class="bib-table-wrap">
+          <table class="bib-official-table">
+            <caption id="mandatory-bib-caption">
+              Bibliografía Básica Obligatoria de Programación II (Planificación Oficial 2027 — Sección 11.1)
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Obra y Edición</th>
+                <th scope="col">Autor(es) y Editorial</th>
+                <th scope="col">ISBN / Norma</th>
+                <th scope="col">Aplicación en la Materia</th>
+                <th scope="col">Disponibilidad Institucional</th>
+              </tr>
+            </thead>
+            <tbody>
+              {MANDATORY_BIBLIOGRAPHY_UCSE.map((book) => (
+                <tr>
+                  <th scope="row">
+                    {book.url ? (
+                      <a href={book.url} target="_blank" rel="noopener noreferrer">
+                        {book.title} <span aria-hidden="true">↗</span>
+                      </a>
+                    ) : (
+                      <span>{book.title}</span>
+                    )}
+                  </th>
+                  <td>{book.author} ({book.year}) · {book.publisher}</td>
+                  <td><code>{book.isbn}</code></td>
+                  <td>{book.scope}</td>
+                  <td>{book.availability}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+
     <div class="tabs-widget" id="bib-tabs">
-      <div class="tabs-tablist" role="tablist" aria-label="Bibliografía por módulo">
+      <div class="tabs-tablist" role="tablist" aria-label="Bibliografía y recursos por módulo">
         {BIBLIOGRAPHY_BY_MODULE.map((group, idx) => (
           <button
             type="button"
@@ -24,7 +70,7 @@ import { BIBLIOGRAPHY_BY_MODULE } from '../data/course-data';
             tabindex={idx === 0 ? 0 : -1}
             data-panel={`panel-${group.id}`}
           >
-            {group.label}
+            {group.label} ({group.items.length})
           </button>
         ))}
       </div>
@@ -35,19 +81,29 @@ import { BIBLIOGRAPHY_BY_MODULE } from '../data/course-data';
             role="tabpanel"
             id={`panel-${group.id}`}
             aria-labelledby={`tab-${group.id}`}
-            tabindex={idx === 0 ? 0 : undefined}
             hidden={idx === 0 ? undefined : 'until-found'}
           >
             <div class="tabpanel-inner">
+              <p class="group-summary">{group.summary}</p>
               <div class="bib-grid">
                 {group.items.map((item) => (
-                  <article class="bib-card">
-                    <span class="bib-type">{item.type}</span>
+                  <article class={`bib-card cat-${item.category}`}>
+                    <div class="bib-badges">
+                      <span class={`bib-type cat-${item.category}`}>{item.type}</span>
+                      {item.examAllowed && (
+                        <span class="exam-ok-pill">Permitida en Parcial</span>
+                      )}
+                    </div>
                     <h3>{item.title}</h3>
-                    <small class="bib-author">{item.author}</small>
+                    <small class="bib-author">
+                      {item.author}
+                      {item.isbn ? ` · ${item.isbn}` : ''}
+                    </small>
                     <p>{item.desc}</p>
                     <a href={item.url} target="_blank" rel="noopener noreferrer" class="bib-link">
-                      Consultar recurso ↗
+                      <span>{item.ctaLabel || 'Consultar recurso'}</span>
+                      <span class="visually-hidden"> — {item.title}</span>
+                      <span aria-hidden="true">↗</span>
                     </a>
                   </article>
                 ))}
@@ -78,11 +134,9 @@ import { BIBLIOGRAPHY_BY_MODULE } from '../data/course-data';
       for (const panel of panels) {
         if (panel.id === targetPanelId) {
           panel.removeAttribute('hidden');
-          panel.tabIndex = 0;
         } else {
           // Mantener buscable con Ctrl+F en navegadores compatibles
           panel.setAttribute('hidden', 'until-found');
-          panel.removeAttribute('tabindex');
         }
       }
 
@@ -122,51 +176,186 @@ import { BIBLIOGRAPHY_BY_MODULE } from '../data/course-data';
 </script>
 
 <style>
+  .visually-hidden:where(:not(:focus-within, :active)) {
+    position: absolute !important;
+    clip-path: inset(50%) !important;
+    overflow: hidden !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  .mandatory-bib-disclosure {
+    margin-block-end: 1.75rem;
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .bib-table-wrap {
+    overflow-x: auto;
+    max-inline-size: 100%;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+  }
+
+  .bib-official-table {
+    inline-size: 100%;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+    min-inline-size: 42rem;
+  }
+
+  .bib-official-table caption {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .bib-official-table thead th {
+    background: var(--ucse-navy-900);
+    color: #ffffff;
+    text-align: start;
+    padding: 0.68rem 0.85rem;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .bib-official-table tbody th,
+  .bib-official-table tbody td {
+    padding: 0.7rem 0.85rem;
+    border-block-start: 1px solid var(--border-subtle);
+    vertical-align: top;
+    text-align: start;
+  }
+
+  .bib-official-table tbody tr:nth-child(even) {
+    background: var(--bg-page);
+  }
+
+  .bib-official-table tbody th {
+    color: var(--ucse-navy-950);
+    font-weight: 700;
+  }
+
+  .group-summary {
+    margin: 0 0 1.15rem;
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    padding: 0.65rem 0.95rem;
+    background: var(--ucse-sky-50);
+    border-inline-start: 3px solid var(--ucse-sky-500);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  }
+
   .bib-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(16.5rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
     gap: 1.15rem;
   }
 
   .bib-card {
     background: var(--bg-surface);
     border: 1px solid var(--border-subtle);
+    border-block-start: 3px solid var(--border-strong);
     border-radius: var(--radius-md);
-    padding: 1.35rem;
+    padding: 1.3rem;
     box-shadow: var(--shadow-sm);
     display: flex;
     flex-direction: column;
+    gap: 0.42rem;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  }
+
+  .bib-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .bib-card.cat-obligatoria {
+    border-block-start-color: var(--ucse-gold-500);
+    background: linear-gradient(180deg, #fffef7 0%, #ffffff 36%);
+  }
+
+  .bib-card.cat-consulta {
+    border-block-start-color: var(--ucse-royal-700);
+  }
+
+  .bib-card.cat-doc-oficial {
+    border-block-start-color: var(--ucse-sky-500);
+  }
+
+  .bib-card.cat-estandar {
+    border-block-start-color: var(--mod-4);
+  }
+
+  .bib-card.cat-practica {
+    border-block-start-color: var(--mod-2);
+  }
+
+  .bib-badges {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
     gap: 0.4rem;
+    margin-block-end: 0.15rem;
   }
 
   .bib-type {
-    font-size: 0.74rem;
+    font-size: 0.72rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.05em;
     color: var(--ucse-sky-600);
   }
 
+  .bib-type.cat-obligatoria { color: #92400e; }
+  .bib-type.cat-consulta    { color: var(--ucse-royal-700); }
+  .bib-type.cat-estandar    { color: var(--mod-4); }
+  .bib-type.cat-practica    { color: #047857; }
+
+  .exam-ok-pill {
+    font-size: 0.69rem;
+    font-weight: 700;
+    padding: 0.14rem 0.5rem;
+    border-radius: 999px;
+    background: var(--status-ok-bg);
+    color: var(--status-ok);
+    white-space: nowrap;
+  }
+
   .bib-card h3 {
     margin: 0;
-    font-size: 1.04rem;
+    font-size: 1.02rem;
+    line-height: 1.32;
     color: var(--ucse-navy-950);
   }
 
   .bib-author {
     color: var(--text-muted);
-    font-size: 0.8rem;
+    font-size: 0.79rem;
+    font-weight: 500;
   }
 
   .bib-card p {
-    margin: 0.35rem 0 0.65rem;
-    font-size: 0.88rem;
+    margin: 0.3rem 0 0.7rem;
+    font-size: 0.87rem;
     color: var(--text-secondary);
   }
 
   .bib-link {
     margin-block-start: auto;
-    font-size: 0.86rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.85rem;
     font-weight: 700;
     text-decoration: none;
   }

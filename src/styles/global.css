@@ -593,6 +593,10 @@ details.disclosure:not([open])::details-content {
   grid-area: 1 / 1;
 }
 
+.tabs-panels > [role="tabpanel"][hidden] {
+  pointer-events: none;
+}
+
 .tabpanel-inner {
   padding-block-start: 1.5rem;
 }
@@ -719,4 +723,177 @@ details.disclosure:not([open])::details-content {
     font-weight: 700;
     color: var(--ucse-navy-900);
   }
+}
+
+/* ==========================================================================
+   Motion System (Scroll Progress, Staggered Reveals & Spotlight Glow)
+   ========================================================================== */
+
+.scroll-progress {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 3px;
+  z-index: 9999;
+  transform-origin: 0% 50%;
+  transform: scaleX(var(--scroll-progress, 0));
+  background: linear-gradient(90deg, var(--ucse-sky-400), var(--ucse-gold-400), var(--ucse-sky-500));
+  box-shadow: 0 0 10px rgb(24 144 215 / 0.45);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress {
+    display: none;
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-progress {
+      animation: scroll-progress-grow linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+@keyframes scroll-progress-grow {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.motion-ready [data-reveal] {
+    opacity: 0;
+    transform: translateY(22px) scale(0.985);
+    transition:
+      opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+      transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+  }
+
+  html.motion-ready [data-reveal].is-revealed {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-spotlight] {
+    position: relative;
+    overflow: hidden;
+    transition:
+      transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.3s ease;
+  }
+
+  [data-spotlight]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      360px circle at var(--mx, 50%) var(--my, 50%),
+      rgb(24 144 215 / 0.11),
+      rgb(229 193 88 / 0.05) 45%,
+      transparent 72%
+    );
+    transition: opacity 0.25s ease;
+  }
+
+  [data-spotlight]:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: rgb(24 144 215 / 0.4);
+  }
+
+  [data-spotlight]:hover::after {
+    opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   Progressive Disclosure (.clean-details / .clean-toggle)
+   ========================================================================== */
+
+.clean-details {
+  interpolate-size: allow-keywords;
+  margin-block-start: 0.75rem;
+}
+
+.clean-toggle {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  cursor: pointer;
+  user-select: none;
+  font-size: 0.87rem;
+  font-weight: 700;
+  color: var(--ucse-royal-700);
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.95rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.clean-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.clean-toggle:hover,
+.clean-toggle:focus-visible {
+  background: var(--ucse-sky-50);
+  border-color: var(--ucse-sky-400);
+  color: var(--ucse-navy-950);
+}
+
+.clean-toggle .toggle-open {
+  display: none;
+}
+
+.clean-details[open] > .clean-toggle .toggle-closed {
+  display: none;
+}
+
+.clean-details[open] > .clean-toggle .toggle-open {
+  display: inline;
+}
+
+.clean-toggle .toggle-chevron {
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.clean-details[open] > .clean-toggle .toggle-chevron {
+  transform: rotate(180deg);
+}
+
+.clean-details::details-content {
+  block-size: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition:
+    block-size 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.25s ease,
+    content-visibility 0.35s allow-discrete;
+}
+
+.clean-details[open]::details-content {
+  block-size: auto;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clean-details::details-content,
+  .clean-toggle .toggle-chevron {
+    transition: none !important;
+  }
+}
+
+.clean-expand-body {
+  padding-block-start: 1rem;
 }
