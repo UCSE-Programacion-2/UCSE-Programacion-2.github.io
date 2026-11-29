@@ -147,7 +147,7 @@ Extraída directamente de `http://ucse.edu.ar/` y de los activos en `web/imgs/` 
   * **Fila expandible (`<details>`):** al desplegar cualquier clase teórica/práctica, el estudiante visualiza:
     1. Lista de **subtemas y ejercitaciones** que se verán ese día (ej. el `12/04` muestra *Margin vs Padding, Posiciones, Ejercitación del gatito, La Tarjeta de Perfil Rota, Position Fixed, Z-index, Super Heroes*).
     2. Botón directo **"Abrir Clase en Google Sites ↗"** (`urlClase`).
-    3. Badge y enlace directo al documento de **Sprint del Proyecto Integrador** cuando corresponde (`urlHitoPI`).
+    3. Badge y enlace directo al `README.md` / carpeta correspondiente dentro del repositorio plantilla oficial `UCSE-Programacion-2/proyecto-integrador-2027` en GitHub (`urlHitoPI`).
 
 ---
 
