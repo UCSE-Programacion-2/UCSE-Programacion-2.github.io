@@ -9,7 +9,7 @@ Portal oficial de presentación y guía interactiva para estudiantes de **Progra
 - **Presentación y Mapa Curricular:** 4 Módulos prácticos alineados a las 8 Unidades del programa analítico.
 - **Cronograma Interactivo 2027:** buscador instantáneo, filtros y desglose de subtemas clase por clase.
 - **Puntos de Ritmo & Classmoji.io:** simulador interactivo de puntaje anual y guía del flujo de autograding.
-- **Exámenes, Regla Threshold e IA:** calculadora condicional, portales oficiales de repaso, política de herramientas (*Supermaven inline* vs. herramientas prohibidas) y régimen de acreditación 2027.
+- **Exámenes, Regla Threshold e IA:** calculadora condicional, portales oficiales de repaso, política de herramientas (*Gemini Code Assist inline* vs. herramientas prohibidas) y régimen de acreditación 2027.
 - **Proyecto Integrador MERN, Talleres y Bibliografía por Módulo.**
 
 ## Desarrollo Local

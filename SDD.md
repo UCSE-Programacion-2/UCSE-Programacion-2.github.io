@@ -192,7 +192,7 @@ Extraída directamente de `http://ucse.edu.ar/` y de los activos en `web/imgs/` 
   3. **Modalidad Presencial en Equipo Propio (OBS), Privacidad (Ley 25.326) y Semáforo de Herramientas e IA (CG8 / RA9):**
      * Todos los exámenes son **presenciales**. Como beneficio, el alumno puede rendir en la **comodidad de su propia computadora y entorno**, grabando únicamente escritorio completo en **OBS Studio** (720p+, **sin cámara ni micrófono** y cerrando previamente apps con datos personales/sensibles). La grabación se entrega **el mismo día del examen**, debe **mostrar y coincidir con el último commit de envío**, es supervisada solo por los profesores de la cátedra y se elimina al finalizar el ciclo de cursado / cierre de cuatrimestre. Si decide no grabar pantalla, avisa 48 hs antes y rinde presencialmente en una **computadora de la facultad en modalidad offline**. La falta de entrega en el día, cualquier manipulación del video o intento de fraude **anula el examen (nota 0)** y conlleva la **pérdida del beneficio de usar su propia PC y del derecho a la Promoción durante el ciclo lectivo en curso**.
      * Tabla comparativa cristalina **"En Examen Parcial vs. En Proyecto Integrador"**:
-       * **Permitido en Parciales:** Documentación oficial (MDN, React, Express, Mongoose), Google/StackOverflow para errores puntuales y **autocompletado *inline* sin chat ni prompt (ej. *Supermaven*)**.
+       * **Permitido en Parciales:** Documentación oficial (MDN, React, Express, Mongoose), Google/StackOverflow para errores puntuales y **autocompletado *inline* sin chat ni prompt (ej. *Gemini Code Assist* `Google.geminicodeassist`)**.
        * **Prohibido en Parciales (Nota 0):** Chats/agentes de IA (ChatGPT, Claude, Copilot Chat, Cursor Agent), **apuntes propios, TPs anteriores, modelos de examen resueltos y guías paso a paso (*playbooks*)**, y mensajería con terceros.
        * **En Proyecto Integrador:** IA Generativa **permitida** como acelerador profesional, exigiendo declaración en cada PR (`## Uso de IA`), registro en `DEVLOG.md` y defensa oral individual.
   4. **Régimen de Acreditación: Promoción, Examen Final Regular y Fin del Examen Libre (Cohorte 2027+):**
@@ -242,8 +242,8 @@ Extraída directamente de `http://ucse.edu.ar/` y de los activos en `web/imgs/` 
 ---
 
 ### Sección 9 (Sugerida): Kit de Onboarding Día 1 & FAQ Rápido (`#onboarding-faq`)
-* **Checklist interactivo "Listo para la Clase 1 (`22/03`)":** Cuenta en GitHub con perfil profesional, VS Code instalado, Node.js LTS, Git, OBS Studio probado, extensión *Supermaven* configurada (modo inline) y acceso a Classmoji.
-* **Preguntas Frecuentes (`<details>`):** respuestas directas a dudas recurrentes (re-entregas con video, causas de fuerza mayor, diferencia entre *Supermaven* y Copilot Chat, pérdida de promoción por ritmo, funcionamiento del recuperatorio integrado `1º xor 2º`).
+* **Checklist interactivo "Listo para la Clase 1 (`22/03`)":** Cuenta en GitHub con perfil profesional, VS Code instalado, Node.js LTS, Git, OBS Studio probado, extensión *Gemini Code Assist* (`Google.geminicodeassist`) configurada (modo inline, sin chat) y acceso a Classmoji.
+* **Preguntas Frecuentes (`<details>`):** respuestas directas a dudas recurrentes (re-entregas con video, causas de fuerza mayor, diferencia entre *Gemini Code Assist* inline y Copilot Chat, pérdida de promoción por ritmo, funcionamiento del recuperatorio integrado `1º xor 2º`).
 
 ---
 
