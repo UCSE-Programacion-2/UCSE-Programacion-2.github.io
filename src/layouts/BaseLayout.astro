@@ -64,6 +64,7 @@ const {
             <li><a href="#talleres">Talleres</a></li>
             <li><a href="#bibliografia">Bibliografía</a></li>
             <li><a href="#onboarding">Onboarding & FAQ</a></li>
+            <li><a href="/cheatsheets/" target="_blank" rel="noopener noreferrer" class="nav-external-pill">Cheatsheets <span aria-hidden="true">↗</span></a></li>
           </ul>
         </nav>
       </div>
@@ -86,6 +87,7 @@ const {
         <div class="footer-links">
           <h2>Accesos Oficiales 2027</h2>
           <ul>
+            <li><a href="/cheatsheets/" target="_blank" rel="noopener noreferrer">Cheatsheets de Referencia Rápida ↗</a></li>
             <li><a href={LINKS.classmojiInvite} target="_blank" rel="noopener noreferrer">Unirse al Curso en Classmoji.io ↗</a></li>
             <li><a href={LINKS.githubOrg} target="_blank" rel="noopener noreferrer">Organización GitHub (UCSE-Programacion-2) ↗</a></li>
             <li><a href={LINKS.configFilesRepo} target="_blank" rel="noopener noreferrer">Repositorio Configuration-Files (Linters) ↗</a></li>
@@ -319,6 +321,29 @@ const {
       .footer-bottom {
         padding-block-start: 1.35rem;
         color: rgb(255 255 255 / 0.62);
+      }
+
+      :global(.site-header .header-inner) {
+        inline-size: min(82rem, 100% - 2rem);
+      }
+
+      :global(.site-header.is-wide .site-menu a) {
+        padding-inline: 0.52rem;
+        font-size: 0.84rem;
+      }
+
+      :global(.site-menu a.nav-external-pill) {
+        color: var(--ucse-gold-400);
+        border: 1px solid rgb(229 193 88 / 0.42);
+        background: rgb(229 193 88 / 0.1);
+        font-weight: 700;
+        padding-inline: 0.68rem;
+      }
+
+      :global(.site-menu a.nav-external-pill:hover) {
+        color: var(--ucse-navy-950);
+        background: var(--ucse-gold-400);
+        border-color: var(--ucse-gold-400);
       }
     </style>
   </body>

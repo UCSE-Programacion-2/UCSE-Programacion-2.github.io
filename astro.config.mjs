@@ -6,4 +6,10 @@ export default defineConfig({
   base: '/',
   output: 'static',
   compressHTML: true,
+  markdown: {
+    shikiConfig: {
+      theme: 'github-dark-dimmed',
+      wrap: false,
+    },
+  },
 });
