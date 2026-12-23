@@ -16,12 +16,20 @@
       "Arquitectura Cliente-servidor",
       "¿Cuál es nuestro objetivo?"
     ],
-    "hitoPI": "Proyecto Integrador: Desarrollo Full Stack (MERN)",
-    "urlHitoPI": "https://github.com/UCSE-Programacion-2/proyecto-integrador-2027/tree/main/docs#readme"
+    "hitoPI": "Proyecto Integrador 2027",
+    "urlHitoPI": null
   },
   {
     "fecha": "25/03",
     "tema": "Jueves Santo",
+    "urlClase": null,
+    "subtemas": [],
+    "hitoPI": null,
+    "urlHitoPI": null
+  },
+  {
+    "fecha": "27/03",
+    "tema": "Fundamentos de Terminal y Control de Versiones: Warp y Primeros Pasos en Git",
     "urlClase": null,
     "subtemas": [],
     "hitoPI": null,
@@ -69,6 +77,14 @@
     "urlHitoPI": null
   },
   {
+    "fecha": "03/04",
+    "tema": "Flujo de Trabajo Profesional: VS Code, Ramas, Resolución de Conflictos y Despliegue",
+    "urlClase": null,
+    "subtemas": [],
+    "hitoPI": null,
+    "urlHitoPI": null
+  },
+  {
     "fecha": "05/04",
     "tema": "CSS desde Cero: Introducción al Lenguaje de Estilos",
     "urlClase": "https://sites.google.com/fi.unju.edu.ar/introduccion-al-lenguaje-css",
@@ -109,6 +125,14 @@
     "urlHitoPI": null
   },
   {
+    "fecha": "10/04",
+    "tema": "2do Taller: Fundamentos de Scrum y Kanban",
+    "urlClase": null,
+    "subtemas": [],
+    "hitoPI": null,
+    "urlHitoPI": null
+  },
+  {
     "fecha": "12/04",
     "tema": "Modelo de Caja en CSS: Box Model Explicado",
     "urlClase": "https://sites.google.com/fi.unju.edu.ar/box-model",
@@ -145,6 +169,14 @@
       "Resumen de propiedades:",
       "Flexy Boxes un Playground para probar Flex"
     ],
+    "hitoPI": null,
+    "urlHitoPI": null
+  },
+  {
+    "fecha": "17/04",
+    "tema": "Integración de IA en el proceso ágil",
+    "urlClase": null,
+    "subtemas": [],
     "hitoPI": null,
     "urlHitoPI": null
   },
@@ -256,7 +288,7 @@
   },
   {
     "fecha": "10/05",
-    "tema": "Evaluación de Prototipado Estático - Diseño de Interior (HTML+CSS)",
+    "tema": "Evaluación de Prototipado Estático (HTML+CSS)",
     "urlClase": "https://sites.google.com/fi.unju.edu.ar/repaso-examen-html-css",
     "subtemas": [
       "Repaso de Examen de HTML y CSS:",
@@ -331,6 +363,14 @@
   },
   {
     "fecha": "24/05",
+    "tema": "Recuperación de Evaluación de Prototipado Estático (HTML+CSS)",
+    "urlClase": null,
+    "subtemas": [],
+    "hitoPI": null,
+    "urlHitoPI": null
+  },
+  {
+    "fecha": "27/05",
     "tema": "Introducción al Backend: Conceptos y Rol en el Desarrollo Web",
     "urlClase": "https://sites.google.com/fi.unju.edu.ar/introduccion-al-backend",
     "subtemas": [
@@ -350,7 +390,7 @@
     "urlHitoPI": null
   },
   {
-    "fecha": "27/05",
+    "fecha": "29/05",
     "tema": "Creación de Servidores Web con Express: Primeros Pasos",
     "urlClase": "https://sites.google.com/fi.unju.edu.ar/creacion-de-servidores-express",
     "subtemas": [
@@ -443,8 +483,8 @@
       "Eliminar un recurso",
       "Testear nuestra API Restful"
     ],
-    "hitoPI": null,
-    "urlHitoPI": null
+    "hitoPI": "Sprint 2: Backend Core (API REST)",
+    "urlHitoPI": "https://github.com/UCSE-Programacion-2/proyecto-integrador-2027/tree/main/docs/sprint-2#readme"
   },
   {
     "fecha": "14/06",
@@ -468,14 +508,6 @@
   },
   {
     "fecha": "17/06",
-    "tema": "Paso a la Inmortalidad del General Guemes (17/06)",
-    "urlClase": null,
-    "subtemas": [],
-    "hitoPI": "Sprint 2: Backend Core (API REST)",
-    "urlHitoPI": "https://github.com/UCSE-Programacion-2/proyecto-integrador-2027/tree/main/docs/sprint-2#readme"
-  },
-  {
-    "fecha": "21/06",
     "tema": "Arquitectura y Documentación de Aplicaciones Backend",
     "urlClase": "https://sites.google.com/fi.unju.edu.ar/arquitectura-documentacion",
     "subtemas": [
@@ -491,6 +523,14 @@
       "JS Docs",
       "Markdown"
     ],
+    "hitoPI": null,
+    "urlHitoPI": null
+  },
+  {
+    "fecha": "21/06",
+    "tema": "Paso a la Inmortalidad del General Guemes (17/06 trasladado al 21/06)",
+    "urlClase": null,
+    "subtemas": [],
     "hitoPI": null,
     "urlHitoPI": null
   },
@@ -537,7 +577,15 @@
   },
   {
     "fecha": "05/07",
-    "tema": "Receso de invierno",
+    "tema": "Mesas de Exámenes Finales de Julio (05/07 al 17/07)",
+    "urlClase": null,
+    "subtemas": [],
+    "hitoPI": null,
+    "urlHitoPI": null
+  },
+  {
+    "fecha": "19/07",
+    "tema": "Receso de invierno (19/07 al 31/07)",
     "urlClase": null,
     "subtemas": [],
     "hitoPI": null,
@@ -545,7 +593,7 @@
   },
   {
     "fecha": "02/08",
-    "tema": "Recuperación 1er examen xor 2do examen",
+    "tema": "Recuperación 1er o 2do examen",
     "urlClase": null,
     "subtemas": [],
     "hitoPI": null,
@@ -721,14 +769,6 @@
   },
   {
     "fecha": "13/09",
-    "tema": "Recuperatorio de JavaScript",
-    "urlClase": null,
-    "subtemas": [],
-    "hitoPI": null,
-    "urlHitoPI": null
-  },
-  {
-    "fecha": "16/09",
     "tema": "Pensando en React: Descomponiendo Interfaces",
     "urlClase": "https://sites.google.com/fi.unju.edu.ar/pensando--como-react",
     "subtemas": [
@@ -748,7 +788,7 @@
     "urlHitoPI": null
   },
   {
-    "fecha": "20/09",
+    "fecha": "16/09",
     "tema": "Hooks y Estados: Reactividad en Aplicaciones Web",
     "urlClase": "https://sites.google.com/fi.unju.edu.ar/hooks-y-estados",
     "subtemas": [
@@ -764,6 +804,14 @@
       "Un breve contexto",
       "¿Pero cómo se llegó a Hooks?"
     ],
+    "hitoPI": null,
+    "urlHitoPI": null
+  },
+  {
+    "fecha": "20/09",
+    "tema": "Recuperatorio de JavaScript",
+    "urlClase": null,
+    "subtemas": [],
     "hitoPI": null,
     "urlHitoPI": null
   },
@@ -899,6 +947,14 @@
   },
   {
     "fecha": "21/10",
+    "tema": "Mas utilidades y librerías en React",
+    "urlClase": null,
+    "subtemas": [],
+    "hitoPI": null,
+    "urlHitoPI": null
+  },
+  {
+    "fecha": "25/10",
     "tema": "Despliegue de Proyectos: De Local al Servidor",
     "urlClase": "https://sites.google.com/fi.unju.edu.ar/despliegue-de-proyecto-backend",
     "subtemas": [
@@ -914,7 +970,7 @@
     "urlHitoPI": null
   },
   {
-    "fecha": "25/10",
+    "fecha": "28/10",
     "tema": "Demo Day: Presentación de Proyectos Integradores Anuales",
     "urlClase": null,
     "subtemas": [],
@@ -922,7 +978,7 @@
     "urlHitoPI": null
   },
   {
-    "fecha": "28/10",
+    "fecha": "01/11",
     "tema": "Prácticas integradoras para el examen de React",
     "urlClase": "https://sites.google.com/fi.unju.edu.ar/repaso-examen-react",
     "subtemas": [
@@ -933,7 +989,7 @@
     "urlHitoPI": null
   },
   {
-    "fecha": "01/11",
+    "fecha": "04/11",
     "tema": "Evaluación de React",
     "urlClase": null,
     "subtemas": [],
@@ -941,7 +997,7 @@
     "urlHitoPI": null
   },
   {
-    "fecha": "04/11",
+    "fecha": "06/11",
     "tema": "Consulta para recuperatorio",
     "urlClase": null,
     "subtemas": [],

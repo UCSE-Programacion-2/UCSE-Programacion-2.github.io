@@ -52,6 +52,7 @@ function classifyEntry(item: RawClassItem): ScheduleEntry {
     lower.includes('jueves santo') ||
     lower.includes('fundación de san salvador') ||
     lower.includes('guemes') ||
+    lower.includes('mesas de exámenes') ||
     lower.includes('receso de invierno') ||
     lower.includes('san martín') ||
     lower.includes('éxodo jujeño') ||
@@ -93,7 +94,13 @@ function classifyEntry(item: RawClassItem): ScheduleEntry {
   } else if (isHoliday) {
     badgeClass = 'badge-holiday';
     category = 'holiday';
-    tagText = lower.includes('receso') ? 'Receso Invernal (05/07–29/07)' : 'Feriado';
+    if (lower.includes('mesas de exámenes')) {
+      tagText = 'Mesas de Julio (05/07–17/07)';
+    } else if (lower.includes('receso')) {
+      tagText = 'Receso Invernal (19/07–31/07)';
+    } else {
+      tagText = 'Feriado';
+    }
   }
 
   return {

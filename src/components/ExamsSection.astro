@@ -1,5 +1,15 @@
 ---
 import { EXAM_REVIEWS } from '../data/course-data';
+
+const mesas2027Prog2 = [
+  { mes: 'Febrero', inscripcion: '01/02/27 al 18/02/27', desarrollo: '10/02/27 al 20/02/27', fechaProg2: 'Jue 18/02/27', libre: true },
+  { mes: 'Marzo', inscripcion: '22/02/27 al 11/03/27', desarrollo: '01/03/27 al 13/03/27', fechaProg2: 'Jue 11/03/27', libre: true },
+  { mes: 'Mayo', inscripcion: '03/05/27 al 27/05/27', desarrollo: '24/05/27 al 29/05/27', fechaProg2: 'Jue 27/05/27', libre: false },
+  { mes: 'Julio', inscripcion: '28/06/27 al 15/07/27', desarrollo: '05/07/27 al 17/07/27', fechaProg2: 'Jue 15/07/27', libre: false },
+  { mes: 'Septiembre', inscripcion: '01/09/27 al 23/09/27', desarrollo: '20/09/27 al 25/09/27', fechaProg2: 'Jue 23/09/27', libre: false },
+  { mes: 'Noviembre', inscripcion: '02/11/27 al 25/11/27', desarrollo: '15/11/27 al 27/11/27', fechaProg2: 'Jue 25/11/27', libre: false },
+  { mes: 'Diciembre', inscripcion: '29/11/27 al 16/12/27', desarrollo: '06/12/27 al 18/12/27', fechaProg2: 'Jue 16/12/27', libre: false },
+];
 ---
 
 <section id="examenes" class="section section-alt">
@@ -8,8 +18,8 @@ import { EXAM_REVIEWS } from '../data/course-data';
       <span class="eyebrow">Evaluaciones Sumativas y Acreditación</span>
       <h2 class="section-title">Exámenes Parciales, Regla Threshold, IA y Condición Final</h2>
       <p class="section-desc">
-        Los <strong>4 exámenes parciales</strong> se toman los días <strong>lunes</strong> (para contar con una hora extra
-        de desarrollo tranquilo) y evalúan exactamente un módulo cada uno bajo estándares reales de entrevista técnica.
+        Los <strong>4 exámenes parciales</strong> (los 3 primeros en día <strong>lunes</strong> y el 4.º el jueves
+        <code>04/11/2027</code>) evalúan exactamente un módulo cada uno bajo estándares reales de entrevista técnica.
       </p>
     </div>
 
@@ -29,9 +39,9 @@ import { EXAM_REVIEWS } from '../data/course-data';
           <li><strong>1.º Parcial (Módulo 1 · HTML+CSS):</strong> Lunes <code>10/05/2027</code> (15%)</li>
           <li><strong>2.º Parcial (Módulo 2 · Backend & API):</strong> Lunes <code>28/06/2027</code> (20%)</li>
           <li class="recup"><strong>Recuperatorio Integrado (1.º o 2.º Parcial):</strong> Lunes <code>02/08/2027</code></li>
-          <li><strong>3.º Parcial (Módulo 3 · JS Cliente):</strong> Lunes <code>06/09/2027</code> (15%) · <small>Recup: Lunes <code>13/09</code></small></li>
-          <li><strong>Demo Day (Proyecto Integrador):</strong> Lunes <code>25/10/2027</code> (30%)</li>
-          <li><strong>4.º Parcial (Módulo 4 · React & SPA):</strong> Lunes <code>01/11/2027</code> (20%) · <small>Recup: Lunes <code>08/11</code></small></li>
+          <li><strong>3.º Parcial (Módulo 3 · JS Cliente):</strong> Lunes <code>06/09/2027</code> (15%) · <small>Recup: Lunes <code>20/09</code></small></li>
+          <li><strong>Demo Day (Proyecto Integrador):</strong> Jueves <code>28/10/2027</code> (30%)</li>
+          <li><strong>4.º Parcial (Módulo 4 · React & SPA):</strong> Jueves <code>04/11/2027</code> (20%) · <small>Recup: Lunes <code>08/11</code> (consulta: Sáb <code>06/11</code>)</small></li>
         </ul>
       </div>
 
@@ -260,6 +270,46 @@ import { EXAM_REVIEWS } from '../data/course-data';
         </section>
       </div>
     </article>
+
+    <!-- 7 Mesas de Exámenes Finales (Calendario Oficial UCSE 2027) -->
+    <details class="disclosure mesas-disclosure" open>
+      <summary>
+        <span>Ver las 7 Mesas de Exámenes Finales (Calendario Oficial UCSE 2027 · fechas exactas de Programación II)</span>
+      </summary>
+      <div class="disclosure-body">
+        <p class="mesas-note">
+          Fechas oficiales del <strong>Calendario Académico UCSE Jujuy 2027</strong>. Recordá que
+          <strong>Programación II se rinde siempre el último jueves</strong> de cada mesa (ninguna de las 7 fechas
+          coincide con feriados ni asuetos en 2027). Las mesas de <strong>Febrero y Marzo 2027</strong> son las últimas
+          dos instancias que incluyen Examen Final Libre.
+        </p>
+        <div tabindex="0" role="region" aria-labelledby="prog2-mesas-caption" class="mesas-table-wrap">
+          <table class="mesas-table">
+            <caption id="prog2-mesas-caption">Calendario oficial 2027 de las 7 mesas de exámenes finales de Programación II</caption>
+            <thead>
+              <tr>
+                <th scope="col">Mesa / Llamado</th>
+                <th scope="col">Inscripción 2027</th>
+                <th scope="col">Desarrollo 2027</th>
+                <th scope="col">Fecha Prog II (últ. jueves)</th>
+                <th scope="col">Condición</th>
+              </tr>
+            </thead>
+            <tbody>
+              {mesas2027Prog2.map((m) => (
+                <tr>
+                  <th scope="row">{m.mes}</th>
+                  <td><code>{m.inscripcion}</code></td>
+                  <td><code>{m.desarrollo}</code></td>
+                  <td><strong><code>{m.fechaProg2}</code></strong></td>
+                  <td>{m.libre ? 'Regular / Últ. Libre' : 'Solo Regular'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
   </div>
 </section>
 
@@ -707,5 +757,58 @@ import { EXAM_REVIEWS } from '../data/course-data';
     border-radius: var(--radius-sm);
     font-size: 0.86rem;
     color: var(--text-secondary);
+  }
+
+  .mesas-disclosure {
+    margin-block-start: 1.5rem;
+    border-color: var(--border-strong);
+  }
+
+  .mesas-note {
+    margin: 0 0 0.85rem;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+  }
+
+  .mesas-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+  }
+
+  .mesas-table {
+    inline-size: 100%;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+    min-inline-size: 38rem;
+  }
+
+  .mesas-table caption {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .mesas-table thead th {
+    background: var(--ucse-navy-900);
+    color: #ffffff;
+    text-align: start;
+    padding: 0.65rem 0.85rem;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+  }
+
+  .mesas-table tbody th,
+  .mesas-table tbody td {
+    padding: 0.65rem 0.85rem;
+    border-block-start: 1px solid var(--border-subtle);
+    text-align: start;
+  }
+
+  .mesas-table tbody tr:nth-child(even) {
+    background: var(--bg-page);
   }
 </style>
