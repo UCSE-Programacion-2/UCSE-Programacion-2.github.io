@@ -323,6 +323,12 @@ const accent = accentMap[entry.data.accent] ?? accentMap['mod-3'];
       table.parentNode?.insertBefore(wrap, table);
       wrap.appendChild(table);
     });
+
+    // 2c. Abrir enlaces externos en pestaña nueva para no perder el cheatsheet abierto
+    prose.querySelectorAll<HTMLAnchorElement>('a[href^="http"]').forEach((link) => {
+      link.setAttribute('target', '_blank');
+      link.setAttribute('rel', 'noopener noreferrer');
+    });
   }
 
   // 3. Lógica de copiado con Invoker Commands + fallback + VoiceOver dedup

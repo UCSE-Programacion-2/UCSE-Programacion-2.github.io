@@ -5,8 +5,12 @@ import { LINKS } from '../data/course-data';
 interface Props {
   title: string;
   description?: string;
-  activeNav?: 'hub' | 'detail';
+  activeNav?: 'hub' | 'detail' | 'schedule';
   currentLabel?: string;
+  brandSub?: string;
+  showPrint?: boolean;
+  footerTitle?: string;
+  footerNote?: string;
 }
 
 const {
@@ -14,6 +18,12 @@ const {
   description = 'Cheatsheets y hojas de referencia rápida para estudiantes de Programación II (UCSE DASS · Cohorte 2027).',
   activeNav = 'hub',
   currentLabel,
+  brandSub = activeNav === 'schedule' ? 'Cronograma · Cohorte 2027' : 'Cheatsheets · Cohorte 2027',
+  showPrint = activeNav === 'detail' || activeNav === 'schedule',
+  footerTitle = activeNav === 'schedule' ? 'Sobre este Cronograma' : 'Uso en Exámenes',
+  footerNote = activeNav === 'schedule'
+    ? 'Las fechas, feriados, evaluaciones e hitos de Sprint pueden recibir ajustes informados por la cátedra durante el ciclo lectivo 2027. Guardá o compartí enlaces filtrados usando los parámetros de la URL.'
+    : 'Estos cheatsheets son material de apoyo para estudiar y practicar en clase. Recordá que durante los exámenes parciales solo está permitida la consulta de documentación oficial habilitada (MDN, Node, Express, React, Mongoose, etc.).',
 } = Astro.props;
 ---
 
@@ -41,11 +51,14 @@ const {
           <img src="/imgs/UCSE%20square.jpg" alt="Escudo UCSE" width="36" height="36" />
           <span class="brand-meta">
             <span>Programación II</span>
-            <small>Cheatsheets · Cohorte 2027</small>
+            <small>{brandSub}</small>
           </span>
         </a>
 
-        <nav class="cs-topnav" aria-label="Navegación de cheatsheets">
+        <nav class="cs-topnav" aria-label="Navegación de recursos">
+          <a href="/cronograma/" class="cs-nav-link" aria-current={activeNav === 'schedule' ? 'page' : undefined}>
+            Cronograma
+          </a>
           <a href="/cheatsheets/" class="cs-nav-link" aria-current={activeNav === 'hub' ? 'page' : undefined}>
             Cheatsheets
           </a>
@@ -53,7 +66,7 @@ const {
             <span aria-hidden="true">←</span>
             <span>Portal principal</span>
           </a>
-          {activeNav === 'detail' && (
+          {showPrint && (
             <button type="button" class="cs-print-btn" id="cs-print-btn">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M6 9V2h12v7" />
@@ -70,7 +83,7 @@ const {
     <main id="cs-main" class="cs-main">
       {currentLabel && (
         <div class="sr-only" aria-live="polite">
-          Viendo cheatsheet: {currentLabel}
+          Viendo: {currentLabel}
         </div>
       )}
       <slot />
@@ -90,23 +103,19 @@ const {
           <h2>Accesos Rápidos</h2>
           <ul>
             <li><a href="/">← Volver al Portal Principal 2027</a></li>
+            <li><a href="/cronograma/">Cronograma Interactivo 2027</a></li>
             <li><a href="/cheatsheets/">Índice de Cheatsheets</a></li>
             <li><a href={LINKS.githubOrg} target="_blank" rel="noopener noreferrer">Organización GitHub (UCSE-Programacion-2) ↗</a></li>
-            <li><a href="https://developer.mozilla.org/es/" target="_blank" rel="noopener noreferrer">MDN Web Docs (Español) ↗</a></li>
           </ul>
         </div>
 
         <div class="footer-team">
-          <h2>Uso en Exámenes</h2>
-          <p class="footer-note">
-            Estos cheatsheets son material de apoyo para estudiar y practicar en clase. Recordá que durante los
-            exámenes parciales solo está permitida la consulta de documentación oficial habilitada (MDN, Node, Express,
-            React, Mongoose, etc.).
-          </p>
+          <h2>{footerTitle}</h2>
+          <p class="footer-note">{footerNote}</p>
         </div>
       </div>
       <div class="container footer-bottom">
-        <small>Scientia Deo Et Patriae Servire · Cheatsheets de Cátedra Programación II.</small>
+        <small>Scientia Deo Et Patriae Servire · Cátedra Programación II.</small>
       </div>
     </footer>
 
