@@ -9,7 +9,8 @@ const cheatsheets = await Promise.all(
     .map(async (entry) => {
       const { headings } = await render(entry);
       const topHeadings = headings.filter((h) => h.depth === 2);
-      return { entry, topHeadings };
+      const termCount = headings.filter((h) => h.depth === 3).length;
+      return { entry, topHeadings, termCount };
     })
 );
 
@@ -52,8 +53,9 @@ const accentMap: Record<string, { border: string; soft: string; ink: string }> =
   <section class="section">
     <div class="container">
       <div class="hub-grid">
-        {cheatsheets.map(({ entry, topHeadings }) => {
+        {cheatsheets.map(({ entry, topHeadings, termCount }) => {
           const accent = accentMap[entry.data.accent] ?? accentMap['mod-3'];
+          const isGlossary = entry.data.layout === 'glossary';
           return (
             <article
               class="cs-card"
@@ -63,7 +65,7 @@ const accentMap: Record<string, { border: string; soft: string; ink: string }> =
                 <span class="cs-icon-tile" aria-hidden="true">{entry.data.icon}</span>
                 <div class="cs-card-meta">
                   <span class="cs-badge">{entry.data.badge}</span>
-                  <span class="cs-count">{topHeadings.length} secciones</span>
+                  <span class="cs-count">{isGlossary ? `${termCount} términos` : `${topHeadings.length} secciones`}</span>
                 </div>
               </div>
 
@@ -84,8 +86,8 @@ const accentMap: Record<string, { border: string; soft: string; ink: string }> =
               )}
 
               <div class="cs-jump-wrap">
-                <small>Acceso directo a secciones:</small>
-                <div class="cs-jump-list">
+                <small>{isGlossary ? 'Acceso directo por letra:' : 'Acceso directo a secciones:'}</small>
+                <div class={`cs-jump-list${isGlossary ? ' is-alpha' : ''}`}>
                   {topHeadings.map((h) => (
                     <a href={`/cheatsheets/${entry.id}/#${h.slug}`} class="cs-jump-pill">
                       {h.text}
@@ -96,7 +98,7 @@ const accentMap: Record<string, { border: string; soft: string; ink: string }> =
 
               <div class="cs-card-actions">
                 <a href={`/cheatsheets/${entry.id}/`} class="btn btn-primary">
-                  Abrir cheatsheet
+                  {isGlossary ? 'Abrir glosario' : 'Abrir cheatsheet'}
                   <span aria-hidden="true">→</span>
                 </a>
               </div>
@@ -344,6 +346,13 @@ const accentMap: Record<string, { border: string; soft: string; ink: string }> =
     background: var(--ucse-sky-50);
     border-color: var(--ucse-sky-500);
     color: var(--ucse-sky-600);
+  }
+
+  .cs-jump-list.is-alpha .cs-jump-pill {
+    font-family: var(--font-mono);
+    min-inline-size: 1.9rem;
+    text-align: center;
+    padding: 0.18rem 0.35rem;
   }
 
   .cs-card-actions {

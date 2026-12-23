@@ -13,6 +13,8 @@ const cheatsheets = defineCollection({
     icon: z.string().default('JS'),
     accent: z.enum(['mod-1', 'mod-2', 'mod-3', 'mod-4', 'gold']).default('mod-3'),
     order: z.number().default(100),
+    tocDepth: z.number().int().min(2).max(3).default(3),
+    layout: z.enum(['guide', 'glossary']).default('guide'),
     updatedAt: z.string().optional(),
     sourceNote: z.string().optional(),
   }),

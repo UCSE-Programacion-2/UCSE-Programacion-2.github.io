@@ -14,8 +14,11 @@ const { entry } = Astro.props;
 const { Content, headings } = await render(entry);
 
 const allSheets = (await getCollection('cheatsheets')).sort((a, b) => a.data.order - b.data.order);
-const tocItems = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const isGlossary = entry.data.layout === 'glossary';
+const tocDepth = entry.data.tocDepth ?? 3;
+const tocItems = headings.filter((h) => h.depth === 2 || (tocDepth >= 3 && h.depth === 3));
 const h2Count = headings.filter((h) => h.depth === 2).length;
+const h3Count = headings.filter((h) => h.depth === 3).length;
 function countTopLevelCodeBlocks(markdown: string): number {
   let count = 0;
   let openFenceLen = 0;
@@ -80,15 +83,15 @@ const accent = accentMap[entry.data.accent] ?? accentMap['mod-3'];
         <div class="cs-hero-stats" aria-label="Resumen de la guía">
           <div class="stat-box">
             <strong>{h2Count}</strong>
-            <span>Secciones</span>
+            <span>{isGlossary ? 'Letras' : 'Secciones'}</span>
           </div>
           <div class="stat-box">
-            <strong>{Math.floor(codeBlockCount)}</strong>
-            <span>Ejemplos</span>
+            <strong>{isGlossary ? h3Count : Math.floor(codeBlockCount)}</strong>
+            <span>{isGlossary ? 'Términos' : 'Ejemplos'}</span>
           </div>
           <div class="stat-box">
             <strong>{entry.data.icon}</strong>
-            <span>Lenguaje</span>
+            <span>{isGlossary ? 'Índice' : 'Lenguaje'}</span>
           </div>
         </div>
       </div>
@@ -103,8 +106,8 @@ const accent = accentMap[entry.data.accent] ?? accentMap['mod-3'];
             type="search"
             id="cs-filter-input"
             class="cs-search-input"
-            placeholder="Filtrar tema o método (ej: parseInt, switch, Math, split)..."
-            aria-label="Filtrar secciones del cheatsheet"
+            placeholder={isGlossary ? 'Buscar término o definición (ej: JWT, middleware, CORS, Virtual DOM)...' : 'Filtrar tema o método (ej: parseInt, switch, Math, split)...'}
+            aria-label={isGlossary ? 'Filtrar términos del glosario' : 'Filtrar secciones del cheatsheet'}
           />
           <kbd class="cs-search-kbd" aria-hidden="true">/</kbd>
         </div>
@@ -116,10 +119,10 @@ const accent = accentMap[entry.data.accent] ?? accentMap['mod-3'];
   <div class="container cs-workspace">
     <!-- Índice móvil colapsable -->
     <details class="disclosure cs-toc-mobile no-print">
-      <summary>Índice de contenidos ({h2Count} secciones)</summary>
+      <summary>{isGlossary ? `Índice alfabético (${h2Count} letras · ${h3Count} términos)` : `Índice de contenidos (${h2Count} secciones)`}</summary>
       <div class="disclosure-body cs-toc-mobile-body">
         <nav aria-label="Índice del cheatsheet (móvil)">
-          <ul class="cs-toc-list">
+          <ul class={`cs-toc-list${isGlossary ? ' is-alpha-grid' : ''}`}>
             {tocItems.map((h) => (
               <li class={h.depth === 3 ? 'is-sub' : undefined}>
                 <a href={`#${h.slug}`}>{h.text}</a>
@@ -130,41 +133,78 @@ const accent = accentMap[entry.data.accent] ?? accentMap['mod-3'];
       </div>
     </details>
 
+    <button
+      type="button"
+      class="cs-sidebar-expand no-print"
+      id="cs-sidebar-expand"
+      aria-controls="cs-sidebar"
+      aria-expanded="true"
+      aria-label="Mostrar índice lateral"
+      hidden
+    >
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="2" />
+        <path d="M9 3v18" />
+        <path d="m14 9 3 3-3 3" />
+      </svg>
+      <span>Índice</span>
+    </button>
+
     <!-- Índice lateral fijo en escritorio con scrollspy nativo + fallback -->
-    <aside class="cs-sidebar no-print">
-      <div class="cs-sidebar-sticky">
-        <p class="cs-toc-heading">En este cheatsheet</p>
-        <nav class="cs-toc-nav" aria-label="Índice del cheatsheet">
-          <ul class="cs-toc-list">
-            {tocItems.map((h) => (
-              <li class={h.depth === 3 ? 'is-sub' : undefined}>
-                <a href={`#${h.slug}`}>{h.text}</a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+    <aside class="cs-sidebar no-print" id="cs-sidebar" aria-label="Índice lateral del cheatsheet">
+      <div class="cs-sidebar-inner">
+        <div class="cs-sidebar-head">
+          <p class="cs-toc-heading">En este cheatsheet</p>
+          <button
+            type="button"
+            class="cs-sidebar-collapse"
+            id="cs-sidebar-collapse"
+            aria-controls="cs-sidebar"
+            aria-expanded="true"
+            aria-label="Contraer índice lateral"
+            title="Contraer índice"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <path d="M9 3v18" />
+              <path d="m16 15-3-3 3-3" />
+            </svg>
+          </button>
+        </div>
 
-        {allSheets.length > 1 && (
-          <div class="cs-other-sheets">
-            <p class="cs-toc-heading">Otros cheatsheets</p>
-            <ul>
-              {allSheets
-                .filter((s) => s.id !== entry.id)
-                .map((s) => (
-                  <li>
-                    <a href={`/cheatsheets/${s.id}/`}>{s.data.title}</a>
-                  </li>
-                ))}
+        <div class="cs-sidebar-scroll">
+          <nav class={`cs-toc-nav${isGlossary ? ' is-alpha-nav' : ''}`} aria-label={isGlossary ? 'Índice alfabético del glosario' : 'Índice del cheatsheet'}>
+            <ul class={`cs-toc-list${isGlossary ? ' is-alpha-grid' : ''}`}>
+              {tocItems.map((h) => (
+                <li class={h.depth === 3 ? 'is-sub' : undefined}>
+                  <a href={`#${h.slug}`}>{h.text}</a>
+                </li>
+              ))}
             </ul>
-          </div>
-        )}
+          </nav>
 
-        <div class="cs-policy-box">
-          <strong>Tip de estudio</strong>
-          <p>
-            Usá <kbd>/</kbd> para filtrar métodos y el botón de copiar en cada bloque para probar en tu consola o
-            editor. En exámenes parciales solo podés consultar documentación oficial habilitada.
-          </p>
+          {allSheets.length > 1 && (
+            <div class="cs-other-sheets">
+              <p class="cs-toc-heading">Otros cheatsheets</p>
+              <ul>
+                {allSheets
+                  .filter((s) => s.id !== entry.id)
+                  .map((s) => (
+                    <li>
+                      <a href={`/cheatsheets/${s.id}/`}>{s.data.title}</a>
+                    </li>
+                  ))}
+              </ul>
+            </div>
+          )}
+
+          <div class="cs-policy-box">
+            <strong>Tip de estudio</strong>
+            <p>
+              Usá <kbd>/</kbd> para filtrar métodos y el botón de copiar en cada bloque para probar en tu consola o
+              editor. En exámenes parciales solo podés consultar documentación oficial habilitada.
+            </p>
+          </div>
         </div>
       </div>
     </aside>
@@ -176,7 +216,7 @@ const accent = accentMap[entry.data.accent] ?? accentMap['mod-3'];
         <button type="button" id="cs-clear-filter" class="cs-link-btn">Limpiar filtro</button>
       </p>
 
-      <article class="cs-prose" id="cs-prose">
+      <article class={`cs-prose${isGlossary ? ' is-glossary' : ''}`} id="cs-prose" data-layout={entry.data.layout}>
         <Content />
       </article>
 
@@ -431,8 +471,10 @@ const accent = accentMap[entry.data.accent] ?? accentMap['mod-3'];
   const allSections = Array.from(document.querySelectorAll<HTMLElement>('.cs-section'));
 
   const applyFilter = () => {
+    const isGlossary = prose?.dataset.layout === 'glossary';
     const query = (filterInput?.value || '').trim().toLowerCase();
     let visibleSections = 0;
+    let visibleTerms = 0;
 
     for (const sec of allSections) {
       const subs = Array.from(sec.querySelectorAll<HTMLElement>(':scope > .cs-sub'));
@@ -440,17 +482,21 @@ const accent = accentMap[entry.data.accent] ?? accentMap['mod-3'];
         sec.hidden = false;
         subs.forEach((s) => (s.hidden = false));
         visibleSections++;
+        visibleTerms += subs.length;
         continue;
       }
 
       const h2Text = (sec.querySelector(':scope > h2')?.textContent || '').toLowerCase();
       if (subs.length > 0) {
-        const titleMatches = h2Text.includes(query);
+        const titleMatches = !isGlossary && h2Text.includes(query);
         let anySubVisible = false;
         for (const sub of subs) {
           const match = titleMatches || (sub.textContent || '').toLowerCase().includes(query);
           sub.hidden = !match;
-          if (match) anySubVisible = true;
+          if (match) {
+            anySubVisible = true;
+            visibleTerms++;
+          }
         }
         sec.hidden = !anySubVisible;
         if (anySubVisible) visibleSections++;
@@ -468,9 +514,13 @@ const accent = accentMap[entry.data.accent] ?? accentMap['mod-3'];
     }
 
     if (filterStatus) {
-      filterStatus.textContent = query
-        ? `${visibleSections} ${visibleSections === 1 ? 'sección' : 'secciones'} encontradas`
-        : '';
+      if (!query) {
+        filterStatus.textContent = '';
+      } else if (isGlossary) {
+        filterStatus.textContent = `${visibleTerms} ${visibleTerms === 1 ? 'término encontrado' : 'términos encontrados'}`;
+      } else {
+        filterStatus.textContent = `${visibleSections} ${visibleSections === 1 ? 'sección' : 'secciones'} encontradas`;
+      }
     }
   };
 
@@ -549,6 +599,53 @@ const accent = accentMap[entry.data.accent] ?? accentMap['mod-3'];
       mobileToc.removeAttribute('open');
     }
   });
+
+  // 6. Sidebar fija colapsable (sincroniza altura del header y recuerda estado)
+  const siteHeader = document.querySelector<HTMLElement>('.site-header');
+  const syncHeaderHeight = () => {
+    if (!siteHeader) return;
+    const h = Math.ceil(siteHeader.getBoundingClientRect().height);
+    document.documentElement.style.setProperty('--cs-header-h', `${h}px`);
+  };
+  syncHeaderHeight();
+  if (siteHeader && 'ResizeObserver' in window) {
+    new ResizeObserver(syncHeaderHeight).observe(siteHeader);
+  }
+
+  const sidebarEl = document.getElementById('cs-sidebar');
+  const collapseBtn = document.getElementById('cs-sidebar-collapse') as HTMLButtonElement | null;
+  const expandBtn = document.getElementById('cs-sidebar-expand') as HTMLButtonElement | null;
+  const SIDEBAR_STORAGE_KEY = 'ucse-cs-sidebar-collapsed';
+
+  const applySidebarState = (collapsed: boolean, moveFocus = false) => {
+    document.body.classList.toggle('cs-sidebar-collapsed', collapsed);
+    if (sidebarEl) {
+      sidebarEl.toggleAttribute('inert', collapsed);
+    }
+    if (collapseBtn) {
+      collapseBtn.setAttribute('aria-expanded', String(!collapsed));
+    }
+    if (expandBtn) {
+      expandBtn.hidden = !collapsed;
+      expandBtn.setAttribute('aria-expanded', String(!collapsed));
+    }
+    try {
+      window.localStorage.setItem(SIDEBAR_STORAGE_KEY, collapsed ? '1' : '0');
+    } catch {}
+    if (moveFocus) {
+      if (collapsed) expandBtn?.focus();
+      else collapseBtn?.focus();
+    }
+  };
+
+  let initialCollapsed = false;
+  try {
+    initialCollapsed = window.localStorage.getItem(SIDEBAR_STORAGE_KEY) === '1';
+  } catch {}
+  applySidebarState(initialCollapsed, false);
+
+  collapseBtn?.addEventListener('click', () => applySidebarState(true, true));
+  expandBtn?.addEventListener('click', () => applySidebarState(false, true));
 </script>
 
 <style>
@@ -729,23 +826,148 @@ const accent = accentMap[entry.data.accent] ?? accentMap['mod-3'];
     color: var(--ucse-gold-400);
   }
 
-  /* Layout principal de lectura */
-  .cs-workspace {
-    display: grid;
-    grid-template-columns: 16.5rem minmax(0, 1fr);
-    gap: 2.25rem;
-    padding-block: 2.25rem 4rem;
-    align-items: start;
+  :global(:root) {
+    --cs-sidebar-w: 17.5rem;
+    --cs-header-h: 4.5rem;
   }
 
-  .cs-sidebar-sticky {
-    position: sticky;
-    inset-block-start: 5.5rem;
-    display: grid;
-    gap: 1.25rem;
-    max-block-size: calc(100dvh - 6.75rem);
+  /* Layout principal de lectura */
+  .cs-workspace {
+    display: block;
+    padding-block: 2.25rem 4rem;
+  }
+
+  .cs-sidebar {
+    position: fixed;
+    inset-block-start: var(--cs-header-h);
+    inset-block-end: 0;
+    inset-inline-start: 0;
+    inline-size: var(--cs-sidebar-w);
+    z-index: 40;
+    background: var(--bg-surface);
+    border-inline-end: 1px solid var(--border-subtle);
+    box-shadow: 4px 0 24px rgb(4 25 78 / 0.08);
+    transform: translateX(0);
+    transition: transform 0.22s ease, visibility 0.22s ease;
+  }
+
+  .cs-sidebar-inner {
+    display: flex;
+    flex-direction: column;
+    block-size: 100%;
+    padding: 0.9rem 0.9rem 1rem 1rem;
+    gap: 0.65rem;
+  }
+
+  .cs-sidebar-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-block-end: 0.55rem;
+    border-block-end: 1px solid var(--border-subtle);
+    flex-shrink: 0;
+  }
+
+  .cs-sidebar-head .cs-toc-heading {
+    margin: 0;
+  }
+
+  .cs-sidebar-collapse {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 2rem;
+    block-size: 2rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-page);
+    color: var(--text-secondary);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .cs-sidebar-collapse:hover {
+    background: var(--ucse-sky-50);
+    border-color: var(--ucse-sky-500);
+    color: var(--ucse-navy-950);
+  }
+
+  .cs-sidebar-scroll {
+    flex: 1;
+    min-block-size: 0;
     overflow-y: auto;
+    overscroll-behavior: contain;
+    display: grid;
+    align-content: start;
+    gap: 1.25rem;
     padding-inline-end: 0.25rem;
+  }
+
+  .cs-sidebar-expand {
+    position: fixed;
+    inset-block-start: auto;
+    inset-block-end: 1.25rem;
+    inset-inline-start: 1rem;
+    z-index: 41;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.55rem 0.9rem;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--ucse-navy-950);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    box-shadow: var(--shadow-md);
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+  }
+
+  @media (width >= 1440px) {
+    .cs-sidebar-expand {
+      inset-block-start: calc(var(--cs-header-h) + 0.85rem);
+      inset-block-end: auto;
+      inset-inline-start: 0.85rem;
+    }
+  }
+
+  .cs-sidebar-expand:hover {
+    background: var(--ucse-sky-50);
+    border-color: var(--ucse-sky-500);
+    transform: translateY(-1px);
+  }
+
+  .cs-sidebar-expand[hidden] {
+    display: none;
+  }
+
+  :global(body.cs-sidebar-collapsed) .cs-sidebar {
+    transform: translateX(-100%);
+    visibility: hidden;
+  }
+
+  @media (width >= 960px) {
+    :global(body:has(.cs-sidebar) .cs-main),
+    :global(body:has(.cs-sidebar) .site-footer) {
+      padding-inline-start: var(--cs-sidebar-w);
+      transition: padding-inline-start 0.22s ease;
+    }
+
+    :global(body.cs-sidebar-collapsed .cs-main),
+    :global(body.cs-sidebar-collapsed .site-footer) {
+      padding-inline-start: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cs-sidebar,
+    :global(body:has(.cs-sidebar) .cs-main),
+    :global(body:has(.cs-sidebar) .site-footer) {
+      transition: none;
+    }
   }
 
   .cs-toc-heading {
@@ -801,6 +1023,55 @@ const accent = accentMap[entry.data.accent] ?? accentMap['mod-3'];
     background: var(--ucse-sky-100);
     border-inline-start-color: var(--ucse-sky-500);
     font-weight: 700;
+  }
+
+  .cs-toc-nav.is-alpha-nav {
+    border-inline-start: 0;
+    padding-inline-start: 0;
+  }
+
+  .cs-toc-list.is-alpha-grid {
+    grid-template-columns: repeat(auto-fill, minmax(2.15rem, 1fr));
+    gap: 0.35rem;
+  }
+
+  .cs-toc-list.is-alpha-grid a {
+    margin-inline-start: 0;
+    border-inline-start: 0;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    text-align: center;
+    padding: 0.34rem 0.2rem;
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
+    font-weight: 700;
+    background: var(--bg-page);
+  }
+
+  .cs-toc-list.is-alpha-grid a:hover {
+    border-color: var(--ucse-sky-500);
+    background: var(--ucse-sky-50);
+  }
+
+  .cs-toc-nav.is-alpha-nav a:is(:target-current, .target-current) {
+    background: var(--ucse-navy-900);
+    color: var(--ucse-gold-400);
+    border-color: var(--ucse-navy-900);
+  }
+
+  .cs-prose.is-glossary :global(.cs-section) {
+    gap: 0.9rem;
+  }
+
+  .cs-prose.is-glossary :global(.cs-sub) {
+    gap: 0.3rem;
+    padding-block-end: 0.75rem;
+    border-block-end: 1px dashed var(--border-subtle);
+  }
+
+  .cs-prose.is-glossary :global(.cs-sub:last-child) {
+    padding-block-end: 0;
+    border-block-end: 0;
   }
 
   .cs-other-sheets {
@@ -1216,8 +1487,9 @@ const accent = accentMap[entry.data.accent] ?? accentMap['mod-3'];
       gap: 1.25rem;
     }
 
-    .cs-sidebar {
-      display: none;
+    .cs-sidebar,
+    .cs-sidebar-expand {
+      display: none !important;
     }
 
     .cs-toc-mobile {
@@ -1269,6 +1541,11 @@ const accent = accentMap[entry.data.accent] ?? accentMap['mod-3'];
     .cs-workspace {
       display: block !important;
       padding-block: 1.25rem 0 !important;
+    }
+
+    :global(body:has(.cs-sidebar) .cs-main),
+    :global(body:has(.cs-sidebar) .site-footer) {
+      padding-inline-start: 0 !important;
     }
 
     .cs-prose {
